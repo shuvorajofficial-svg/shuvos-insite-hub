@@ -183,9 +183,9 @@
     const rows = usable.slice(1).filter(row => row.some(cell => String(cell ?? "").trim() !== ""));
     currentHeaders = headers; currentRows = rows;
     const q = norm($("search").value);
-    const hubIndex = colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
-    const tripIndex = colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]);
-    const deviceStatusIndex = colIndex(headers,[/device\\s*status/i,/tracker\\s*status/i]);
+    const hubIndex = colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
+    const tripIndex = colIndex(headers,[/on\s*trip\s*\\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
+    const deviceStatusIndex = colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
     const filtered = rows.filter(row => {
       const matchesSearch = !q || row.some(cell => norm(cell).includes(q));
       const hub = hubIndex >= 0 ? String(row[hubIndex] ?? "").trim() : "";
@@ -195,7 +195,7 @@
     if (!filtered.length) {
       $("table").innerHTML = '<div class="empty">No matching records. Clear search or select All Hubs.</div>';
     } else {
-      const vehicleIndex = colIndex(headers,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
+      const vehicleIndex = colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
       const deviceCols = headers.map((h,i) => /device|provider|tracker|imei|sim|gps/i.test(h) ? i : -1).filter(i => i >= 0);
       const remarkCols = headers.map((h,i) => /remark|note|comment/i.test(h) ? i : -1).filter(i => i >= 0);
       const vehicleCols = headers.map((h,i) => i).filter(i => !deviceCols.includes(i) && !remarkCols.includes(i));
@@ -249,9 +249,9 @@
     const headerIndex = findHeaderIndex(values);
     const headers = (values[headerIndex] || []).map(String);
     const rows = headerIndex >= 0 ? values.slice(headerIndex + 1).filter(r => r.some(c => String(c ?? "").trim() !== "")) : [];
-    const tripIndex = colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]);
-    const deviceIndex = colIndex(headers,[/device\\s*status/i,/tracker\\s*status/i]);
-    const hubIndex = colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
+    const tripIndex = colIndex(headers,[/on\s*trip\s*\\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
+    const deviceIndex = colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
+    const hubIndex = colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
     let on=0,off=0,online=0,offline=0;
     rows.forEach(row => {
       const trip=getStatus(row,tripIndex), device=getStatus(row,deviceIndex);
