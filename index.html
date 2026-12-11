@@ -164,13 +164,13 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
   const render=()=>{
    const q=norm($("modal-search").value),filtered=rows.filter(row=>!q||row.some(v=>norm(v).includes(q)));
    $("modal-count").textContent=filtered.length+" of "+rows.length+" records";
-   $("modal-list").innerHTML=filtered.length?filtered.map((row,i)=>{const vi=colIndex(headers,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);const label=vi>=0?row[vi]:row[0]||"Record "+(i+1);return '<article class="modal-record"><h4>'+escapeHtml(label)+'</h4><div class="modal-fields">'+headers.map((h,j)=>String(row[j]??"").trim()?'<div class="modal-field"><small>'+escapeHtml(h)+'</small><strong>'+escapeHtml(row[j])+'</strong></div>':"").join("")+'</div></article>';}).join(""):'<div class="empty">No matching records found.</div>';
+   $("modal-list").innerHTML=filtered.length?filtered.map((row,i)=>{const vi=colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);const label=vi>=0?row[vi]:row[0]||"Record "+(i+1);return '<article class="modal-record"><h4>'+escapeHtml(label)+'</h4><div class="modal-fields">'+headers.map((h,j)=>String(row[j]??"").trim()?'<div class="modal-field"><small>'+escapeHtml(h)+'</small><strong>'+escapeHtml(row[j])+'</strong></div>':"").join("")+'</div></article>';}).join(""):'<div class="empty">No matching records found.</div>';
   };
   $("modal-search").value="";render();$("modal-search").oninput=render;modal.classList.add("open");document.body.style.overflow="hidden";
  }
  function closeDataModal(){$("data-modal").classList.remove("open");document.body.style.overflow="";}
  function rowsForStat(label){
-  const tI=colIndex(currentHeaders,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]),dI=colIndex(currentHeaders,[/device\\s*status/i,/tracker\\s*status/i]);
+  const tI=colIndex(currentHeaders,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),dI=colIndex(currentHeaders,[/device\s*status/i,/tracker\s*status/i]);
   if(label==="ON TRIP")return currentRows.filter(r=>getStatus(r,tI).includes("on trip"));
   if(label==="OFF TRIP")return currentRows.filter(r=>getStatus(r,tI).includes("off trip"));
   if(label==="DEVICE ONLINE")return currentRows.filter(r=>getStatus(r,dI).includes("online")&&!getStatus(r,dI).includes("offline"));
