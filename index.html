@@ -31,6 +31,26 @@
     .sheet-strip{display:flex;gap:8px;overflow:auto;padding:13px 17px;border-bottom:1px solid #1b3554}.sheet-chip{white-space:nowrap;border:1px solid #2a4665;background:#102743;color:#9fb7d4;border-radius:999px;padding:8px 12px;font-size:11px;cursor:pointer}.sheet-chip.active{background:#2168c5;border-color:#328cff;color:white}
     .table-wrap{overflow:auto;max-height:58vh}table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}th{position:sticky;top:0;background:#122a48;color:#9fc7ef;text-align:left;font-weight:700;z-index:1}th,td{padding:12px 13px;border-bottom:1px solid #1a304c;white-space:nowrap}td{color:#d3e0f1}tbody tr:hover{background:#102742}
     .empty{padding:34px;text-align:center;color:#8da5c2}.error{color:#ff9a9a}.footer{padding:12px 17px;color:#718aa9;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+    .stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .hub-section{margin:22px 0 24px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 2px 13px}
+    .section-heading h2{font-size:20px;margin:5px 0 3px}.section-heading p{font-size:12px;color:#8da8c8;margin:0}
+    .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+    .hub-card{border:1px solid #25496c;border-radius:15px;padding:15px;background:linear-gradient(145deg,#102d4c,#0a1b30);cursor:pointer;text-align:left;color:#eaf2ff;transition:.25s;animation:riseIn .45s both}
+    .hub-card:hover,.hub-card.selected{transform:translateY(-3px);border-color:#4aaeff;box-shadow:0 12px 28px #020b1955}
+    .hub-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .hub-card-top strong{font-size:13px;overflow-wrap:anywhere}.hub-total{font-size:26px;font-weight:800;color:#65c5ff;margin:10px 0 8px}
+    .hub-breakdown{display:flex;gap:7px;flex-wrap:wrap}.hub-breakdown span{font-size:10px;padding:5px 8px;border-radius:99px;background:#071a2e;color:#a9c2df;border:1px solid #23415f}
+    .vehicle-card-head{align-items:flex-start}.vehicle-card-head span{flex-shrink:0}
+    .card-section-title{display:flex;align-items:center;gap:7px;color:#75caff;font-size:10px;font-weight:800;letter-spacing:.8px;margin:13px 0 8px;padding-left:2px}
+    .card-section-title.device{color:#9cbaff}
+    .vehicle-fields{gap:8px}
+    .vehicle-field.device-field{background:#0d2340;border-color:#2b4b70}
+    .vehicle-field.remark-field{grid-column:1/-1}
+    .vehicle-card-foot{margin-top:12px;padding-top:9px;border-top:1px solid #24415f;color:#819bbb;font-size:10px}
+    @media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{align-items:flex-start}.hub-grid{grid-template-columns:1fr 1fr}.hub-card{padding:12px}}
     .table-wrap{max-height:none;overflow:visible;padding:16px}
     .vehicle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
     .vehicle-card{position:relative;overflow:hidden;border:1px solid #254566;border-radius:15px;background:linear-gradient(145deg,#102944,#0a1b30 78%);padding:15px;box-shadow:0 9px 24px #020b1930;animation:riseIn .45s both;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -117,10 +137,16 @@
     </header>
     <section class="hero"><h2>সবার আগে সবখানে</h2><p>Shuvos Insite Hub — fleet visibility, daily presence and device monitoring in one place.</p></section>
     <section class="stats">
-      <div class="stat"><small>VEHICLES IN MAIN SHEET</small><strong id="total">—</strong><em>Regular Present-Absent</em></div>
-      <div class="stat"><small>ON TRIP</small><strong id="on-trip">—</strong><em>From latest sheet data</em></div>
-      <div class="stat"><small>OFF TRIP</small><strong id="off-trip">—</strong><em>From latest sheet data</em></div>
-      <div class="stat"><small>AVAILABLE DATE SHEETS</small><strong id="sheet-count">—</strong><em>Detected automatically</em></div>
+      <div class="stat"><small>TOTAL VEHICLES</small><strong id="total">—</strong><em>Regular Present-Absent</em></div>
+      <div class="stat"><small>ON TRIP</small><strong id="on-trip">—</strong><em>Vehicle trip status</em></div>
+      <div class="stat"><small>OFF TRIP</small><strong id="off-trip">—</strong><em>Vehicle trip status</em></div>
+      <div class="stat"><small>DEVICE ONLINE</small><strong id="device-online">—</strong><em>Tracking devices</em></div>
+      <div class="stat"><small>DEVICE OFFLINE</small><strong id="device-offline">—</strong><em>Tracking devices</em></div>
+      <div class="stat"><small>DATE SHEETS</small><strong id="sheet-count">—</strong><em>Auto detected</em></div>
+    </section>
+    <section class="hub-section">
+      <div class="section-heading"><div><span class="eyebrow">HUB-WISE FLEET</span><h2>Hub Vehicle Overview</h2><p>প্রতিটি Hub-এ কতগুলো গাড়ি আছে</p></div><button class="btn" id="hub-clear">All Hubs</button></div>
+      <div class="hub-grid" id="hub-cards"><div class="empty">Loading hub summary…</div></div>
     </section>
     <section class="panel">
       <div class="panel-head"><div><h3 id="table-title">Regular Present-Absent</h3><p id="table-subtitle">Live spreadsheet records</p></div><div class="tools"><input id="search" type="search" placeholder="Search vehicle, hub, status…"><button class="btn" id="clear">Clear</button></div></div>
@@ -134,7 +160,7 @@
 (() => {
   const API = "https://shuvos-insite-hub-api.shuvorajofficial.workers.dev";
   const MAIN = "Regular Present-Absent";
-  let sheetNames = [], activeSheet = MAIN, currentRows = [], currentHeaders = [], mainRows = [];
+  let sheetNames = [], activeSheet = MAIN, currentRows = [], currentHeaders = [], mainRows = [], hubFilter = "";
   const $ = id => document.getElementById(id);
   const norm = v => String(v ?? "").trim().toLowerCase();
   const setConnection = (ok, message) => { $("connection").textContent = message; $("connection").previousElementSibling.style.background = ok ? "#27d69a" : "#ff7272"; };
@@ -148,6 +174,8 @@
   function findHeaderIndex(values) {
     return values.findIndex(row => row.some(cell => /vehicle\s*(no|number)|গাড়ি|গাড়ি/i.test(String(cell))));
   }
+  function colIndex(headers, patterns) { return headers.findIndex(h => patterns.some(p => p.test(String(h)))); }
+  function getStatus(row, index) { return index < 0 ? "" : norm(row[index]); }
   function renderTable(values) {
     const headerIndex = findHeaderIndex(values);
     const usable = headerIndex >= 0 ? values.slice(headerIndex) : values;
@@ -155,26 +183,46 @@
     const rows = usable.slice(1).filter(row => row.some(cell => String(cell ?? "").trim() !== ""));
     currentHeaders = headers; currentRows = rows;
     const q = norm($("search").value);
-    const filtered = rows.filter(row => !q || row.some(cell => norm(cell).includes(q)));
+    const hubIndex = colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
+    const tripIndex = colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]);
+    const deviceStatusIndex = colIndex(headers,[/device\\s*status/i,/tracker\\s*status/i]);
+    const filtered = rows.filter(row => {
+      const matchesSearch = !q || row.some(cell => norm(cell).includes(q));
+      const hub = hubIndex >= 0 ? String(row[hubIndex] ?? "").trim() : "";
+      return matchesSearch && (!hubFilter || norm(hub) === norm(hubFilter));
+    });
     if (!headers.length) { $("table").innerHTML = '<div class="empty">No card data found in this sheet.</div>'; return; }
-    const vehicleIndex = headers.findIndex(h => /vehicle\\s*(no|number)|vehicle|গাড়ি|গাড়ি/i.test(h));
     if (!filtered.length) {
-      $("table").innerHTML = '<div class="empty">No matching records.</div>';
+      $("table").innerHTML = '<div class="empty">No matching records. Clear search or select All Hubs.</div>';
     } else {
+      const vehicleIndex = colIndex(headers,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
+      const deviceCols = headers.map((h,i) => /device|provider|tracker|imei|sim|gps/i.test(h) ? i : -1).filter(i => i >= 0);
+      const remarkCols = headers.map((h,i) => /remark|note|comment/i.test(h) ? i : -1).filter(i => i >= 0);
+      const vehicleCols = headers.map((h,i) => i).filter(i => !deviceCols.includes(i) && !remarkCols.includes(i));
+      const renderFields = (row, indexes, extraClass="") => indexes.map(i => {
+        const value = String(row[i] ?? "").trim();
+        if (!value) return "";
+        return '<div class="vehicle-field ' + extraClass + (remarkCols.includes(i) ? ' remark-field' : '') + '"><small>' + escapeHtml(headers[i]) + '</small><strong>' + escapeHtml(value) + '</strong></div>';
+      }).join("");
       const cards = filtered.map((row,index) => {
         const vehicle = vehicleIndex >= 0 ? String(row[vehicleIndex] ?? "").trim() : "";
         const title = vehicle || String(row[0] ?? ("Record " + (index+1)));
-        const fields = headers.map((header,i) => {
-          const value = String(row[i] ?? "").trim();
-          if (!value) return "";
-          return '<div class="vehicle-field"><small>' + escapeHtml(header) + '</small><strong>' + escapeHtml(value) + '</strong></div>';
-        }).join("");
-        return '<article class="vehicle-card" style="animation-delay:' + Math.min(index%12,11)*35 + 'ms"><div class="vehicle-card-head"><strong>' + escapeHtml(title) + '</strong><span>VEHICLE DETAILS</span></div><div class="vehicle-fields">' + fields + '</div></article>';
+        const trip = getStatus(row,tripIndex);
+        const tripLabel = trip ? (trip.includes("on trip") ? "ON TRIP" : trip.includes("off trip") ? "OFF TRIP" : String(row[tripIndex])) : "VEHICLE";
+        const deviceStatus = getStatus(row,deviceStatusIndex);
+        const deviceLabel = deviceStatus ? (deviceStatus.includes("offline") ? "OFFLINE" : deviceStatus.includes("online") ? "ONLINE" : String(row[deviceStatusIndex])) : "DEVICE INFO";
+        const otherIndexes = remarkCols;
+        return '<article class="vehicle-card" style="animation-delay:' + Math.min(index%12,11)*25 + 'ms">' +
+          '<div class="vehicle-card-head"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(tripLabel) + '</span></div>' +
+          '<div class="card-section-title">▣ VEHICLE INFORMATION</div><div class="vehicle-fields">' + renderFields(row,vehicleCols) + '</div>' +
+          (deviceCols.length ? '<div class="card-section-title device">◉ DEVICE INFORMATION <span style="margin-left:auto;color:' + (deviceStatus.includes("offline") ? '#ff9999' : '#6ee2b4') + '">' + escapeHtml(deviceLabel) + '</span></div><div class="vehicle-fields">' + renderFields(row,deviceCols,'device-field') + '</div>' : '') +
+          (otherIndexes.length ? '<div class="card-section-title">✎ REMARKS / NOTES</div><div class="vehicle-fields">' + renderFields(row,otherIndexes) + '</div>' : '') +
+          '<div class="vehicle-card-foot">Record ' + (rows.indexOf(row)+1) + ' · ' + escapeHtml(activeSheet) + '</div></article>';
       }).join("");
       $("table").innerHTML = '<div class="vehicle-grid">' + cards + '</div>';
     }
-    $("record-count").textContent = filtered.length + " cards" + (q ? " · filtered" : "");
-    $("table-subtitle").textContent = activeSheet + " · " + rows.length + " records";
+    $("record-count").textContent = filtered.length + " vehicle cards" + (hubFilter ? " · " + hubFilter : "") + (q ? " · searched" : "");
+    $("table-subtitle").textContent = activeSheet + " · " + rows.length + " records" + (hubFilter ? " · Hub: " + hubFilter : "");
   }
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function renderSheetButtons() {
@@ -191,7 +239,7 @@
       if (name === MAIN) mainRows = values;
       renderTable(values);
       setConnection(true, "Google Sheets Connected");
-      if (name === MAIN) updateStats(values);
+      if (name === MAIN) updateStats(values); else { $("hub-cards").innerHTML = '<div class="empty">Hub summary is available on Regular Present-Absent.</div>'; }
     } catch (error) {
       $("table").innerHTML = '<div class="empty error">' + escapeHtml(error.message) + '</div>';
       $("record-count").textContent = "Could not load records"; setConnection(false, "Connection issue");
@@ -199,14 +247,39 @@
   }
   function updateStats(values) {
     const headerIndex = findHeaderIndex(values);
-    const dataRows = headerIndex >= 0 ? values.slice(headerIndex + 1).filter(r => r.some(c => String(c ?? "").trim() !== "")) : [];
-    $("total").textContent = dataRows.length;
-    const header = (values[headerIndex] || []).map(norm);
-    const tripIndex = header.findIndex(h => /on trip|trip status/.test(h));
-    let on = 0, off = 0;
-    if (tripIndex >= 0) dataRows.forEach(row => { const v = norm(row[tripIndex]); if (v.includes("on trip")) on++; else if (v.includes("off trip")) off++; });
-    $("on-trip").textContent = tripIndex >= 0 ? on : "—";
-    $("off-trip").textContent = tripIndex >= 0 ? off : "—";
+    const headers = (values[headerIndex] || []).map(String);
+    const rows = headerIndex >= 0 ? values.slice(headerIndex + 1).filter(r => r.some(c => String(c ?? "").trim() !== "")) : [];
+    const tripIndex = colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]);
+    const deviceIndex = colIndex(headers,[/device\\s*status/i,/tracker\\s*status/i]);
+    const hubIndex = colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
+    let on=0,off=0,online=0,offline=0;
+    rows.forEach(row => {
+      const trip=getStatus(row,tripIndex), device=getStatus(row,deviceIndex);
+      if(trip.includes("on trip")) on++; else if(trip.includes("off trip")) off++;
+      if(device.includes("offline")) offline++; else if(device.includes("online")) online++;
+    });
+    $("total").textContent=rows.length;
+    $("on-trip").textContent=tripIndex>=0?on:"—";
+    $("off-trip").textContent=tripIndex>=0?off:"—";
+    $("device-online").textContent=deviceIndex>=0?online:"—";
+    $("device-offline").textContent=deviceIndex>=0?offline:"—";
+    const groups = new Map();
+    if(hubIndex>=0) rows.forEach(row=>{
+      const name=String(row[hubIndex]??"").trim()||"Hub Not Specified";
+      if(!groups.has(name)) groups.set(name,{total:0,on:0,off:0});
+      const g=groups.get(name);g.total++;
+      const t=getStatus(row,tripIndex);if(t.includes("on trip"))g.on++;else if(t.includes("off trip"))g.off++;
+    });
+    const sorted=[...groups.entries()].sort((a,b)=>b[1].total-a[1].total);
+    $("hub-cards").innerHTML=sorted.length?sorted.map(([name,g],i)=>
+      '<button class="hub-card ' + (hubFilter===name?'selected':'') + '" data-hub="' + escapeHtml(name) + '" style="animation-delay:' + Math.min(i,10)*35 + 'ms"><div class="hub-card-top"><strong>⌖ ' + escapeHtml(name) + '</strong><span>›</span></div><div class="hub-total">' + g.total + ' <small style="font-size:11px;color:#91afd0;font-weight:500">Vehicles</small></div><div class="hub-breakdown"><span>On Trip: ' + g.on + '</span><span>Off Trip: ' + g.off + '</span></div></button>'
+    ).join(""):'<div class="empty">Hub column was not found in the main sheet.</div>';
+    $("hub-cards").querySelectorAll("[data-hub]").forEach(btn=>btn.addEventListener("click",()=>{
+      hubFilter=btn.dataset.hub; $("search").value=""; renderTable([currentHeaders,...currentRows]); updateHubSelection();
+    }));
+  }
+  function updateHubSelection(){
+    $("hub-cards").querySelectorAll("[data-hub]").forEach(btn=>btn.classList.toggle("selected",btn.dataset.hub===hubFilter));
   }
   async function refreshAll() {
     try {
@@ -224,10 +297,11 @@
   }
   $("refresh").addEventListener("click", refreshAll);
   $("search").addEventListener("input", () => renderTable([currentHeaders, ...currentRows]));
-  $("clear").addEventListener("click", () => { $("search").value = ""; renderTable([currentHeaders, ...currentRows]); });
-  $("nav-overview").addEventListener("click", () => loadSheet(MAIN));
-  $("nav-main").addEventListener("click", () => loadSheet(MAIN));
-  $("nav-daily").addEventListener("click", () => { const daily = sheetNames.find(s => /^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s)); if (daily) loadSheet(daily); else $("table-subtitle").textContent = "No date-specific sheets found."; });
+  $("clear").addEventListener("click", () => { $("search").value = ""; hubFilter=""; renderTable([currentHeaders, ...currentRows]); updateHubSelection(); });
+  $("hub-clear").addEventListener("click", () => { hubFilter=""; $("search").value=""; renderTable([currentHeaders,...currentRows]); updateHubSelection(); });
+  $("nav-overview").addEventListener("click", () => { hubFilter=""; loadSheet(MAIN); });
+  $("nav-main").addEventListener("click", () => { hubFilter=""; loadSheet(MAIN); });
+  $("nav-daily").addEventListener("click", () => { hubFilter=""; const daily = sheetNames.find(s => /^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s)); if (daily) loadSheet(daily); else $("table-subtitle").textContent = "No date-specific sheets found."; });
   refreshAll(); setInterval(refreshAll, 60000);
 })();
 </script>
