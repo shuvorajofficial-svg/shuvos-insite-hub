@@ -33,7 +33,30 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
 .vehicle-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:1px 2px 11px 7px;border-bottom:1px solid #eff0f6;margin-bottom:10px}.vehicle-card-head strong{font:800 14px Manrope;color:#293453;overflow-wrap:anywhere}.vehicle-card-head span{font-size:8px;font-weight:800;color:#a52b3b;background:#fff0f1;border:1px solid #f2d8dc;border-radius:5px;padding:5px 7px;white-space:nowrap}
 .card-section-title{display:flex;align-items:center;gap:6px;color:#a72b3b;font-size:9px;font-weight:800;letter-spacing:.7px;margin:11px 0 7px;padding-left:2px}.card-section-title.device{color:#496c89}.vehicle-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vehicle-field{min-width:0;padding:7px 8px;border-radius:7px;background:#f7f8fc;border:1px solid #eff0f6}.vehicle-field small{display:block;color:#929bb0;font-size:8px;margin-bottom:4px}.vehicle-field strong{display:block;color:#3a4564;font-size:10px;font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.45}.vehicle-field.device-field{background:#f1fafd;border-color:#e2f2f6}.vehicle-field.remark-field{grid-column:1/-1}.vehicle-card-foot{margin-top:10px;padding-top:8px;border-top:1px solid #eff0f6;color:#a1a9bb;font-size:8px}
 .empty{padding:35px 15px;text-align:center;color:#929bb0;font-size:11px}.error{color:#d14c68}.footer{padding:11px 16px;border-top:1px solid #eef0f6;color:#a0a8bb;font-size:9px;display:flex;justify-content:space-between;gap:10px}
-@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+
+.modal-backdrop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#18213b80;backdrop-filter:blur(7px)}
+.modal-backdrop.open{display:flex;animation:fadeIn .18s ease}
+.modal{width:min(900px,100%);max-height:min(86vh,850px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #e9eaf4;border-radius:18px;box-shadow:0 24px 80px #11193655;animation:modalUp .22s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:19px 21px;border-bottom:1px solid #edf0f6;background:linear-gradient(110deg,#f7f2ff,#fff7f8)}
+.modal-head small{display:block;color:#a72b3b;font-size:9px;font-weight:800;letter-spacing:1.4px;margin-bottom:5px}
+.modal-head h2{margin:0;color:#252d50;font:800 19px Manrope}
+.modal-head p{margin:5px 0 0;color:#8992aa;font-size:10px}
+.modal-close{flex:0 0 34px;width:34px;height:34px;border:1px solid #e7e8f1;border-radius:10px;background:#fff;color:#58617e;font-size:19px}
+.modal-tools{padding:12px 18px;border-bottom:1px solid #edf0f6}
+.modal-tools input{width:100%;padding:10px 12px;border:1px solid #e5e8f1;border-radius:9px;background:#fafaff;outline:none;font:11px 'DM Sans'}
+.modal-body{padding:16px 18px;overflow:auto}
+.modal-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.modal-record{border:1px solid #e9eaf3;border-radius:11px;padding:12px;background:linear-gradient(145deg,#fff,#fafaff)}
+.modal-record h4{margin:0 0 9px;color:#293453;font:800 12px Manrope;overflow-wrap:anywhere}
+.modal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.modal-field{padding:7px;border-radius:7px;background:#f5f6fb;min-width:0}
+.modal-field small{display:block;color:#929bb0;font-size:8px;margin-bottom:3px}
+.modal-field strong{display:block;color:#3a4564;font-size:9px;overflow-wrap:anywhere;line-height:1.4}
+.modal-count{font-size:10px;color:#8992aa;margin-bottom:10px}
+.stat,.hub-card,.vehicle-card{cursor:pointer}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes modalUp{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.modal-backdrop{padding:8px}.modal{max-height:92vh;border-radius:14px}.modal-head{padding:15px}.modal-body{padding:11px}.modal-list{grid-template-columns:1fr}}
+\n@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1250px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;padding:13px 15px;gap:12px;overflow:visible}.brand{padding:0 5px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:8px 10px}.nav-label,.side-bottom{display:none}main{padding-top:19px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){main{padding:16px 11px 30px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.hero{padding:22px 19px}.hero-tag{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.section-head{align-items:flex-start}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-card{padding:11px}.panel-head{align-items:flex-start;flex-direction:column}.tools,.tools input{width:100%}.tools input{min-width:0}.table-wrap{padding:10px}.vehicle-grid{grid-template-columns:1fr;gap:9px}.vehicle-card{padding:12px}}
@@ -73,7 +96,14 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
   <div class="table-wrap" id="table"><div class="empty">Connecting to Google Sheets…</div></div>
   <div class="footer"><span id="record-count">Waiting for data</span><span>Live sync · 60 sec</span></div>
  </section>
-</main>
+
+<div class="modal-backdrop" id="data-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <section class="modal">
+  <header class="modal-head"><div><small>SHUVOS INSITE HUB · DETAILS</small><h2 id="modal-title">Data Details</h2><p id="modal-subtitle">Live Google Sheets records</p></div><button class="modal-close" id="modal-close" aria-label="Close">×</button></header>
+  <div class="modal-tools"><input id="modal-search" type="search" placeholder="⌕  Search inside these records…"></div>
+  <div class="modal-body"><div class="modal-count" id="modal-count"></div><div class="modal-list" id="modal-list"></div></div>
+ </section>
+</div>\n</main>
 </div>
 <script>
 (() => {
@@ -105,7 +135,7 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
     const vehicle=vehicleIndex>=0?String(row[vehicleIndex]??"").trim():"",title=vehicle||String(row[0]??"Record "+(i+1)),trip=getStatus(row,tripIndex),device=getStatus(row,deviceIndex);
     const tripLabel=trip?(trip.includes("on trip")?"ON TRIP":trip.includes("off trip")?"OFF TRIP":String(row[tripIndex])):"VEHICLE";
     const deviceLabel=device?(device.includes("offline")?"OFFLINE":device.includes("online")?"ONLINE":String(row[deviceIndex])):"DEVICE INFO";
-    return '<article class="vehicle-card" style="animation-delay:'+Math.min(i%10,9)*22+'ms"><div class="vehicle-card-head"><strong>'+escapeHtml(title)+'</strong><span>'+escapeHtml(tripLabel)+'</span></div><div class="card-section-title">▣ VEHICLE INFORMATION</div><div class="vehicle-fields">'+renderFields(row,vehicleCols)+'</div>'+(deviceCols.length?'<div class="card-section-title device">◉ DEVICE INFORMATION <span style="margin-left:auto;color:'+(device.includes("offline")?"#e45e91":"#19a887")+'">'+escapeHtml(deviceLabel)+'</span></div><div class="vehicle-fields">'+renderFields(row,deviceCols,"device-field")+'</div>':"")+(remarkCols.length?'<div class="card-section-title">✎ REMARKS / NOTES</div><div class="vehicle-fields">'+renderFields(row,remarkCols)+'</div>':"")+'<div class="vehicle-card-foot">Record '+(rows.indexOf(row)+1)+' · '+escapeHtml(activeSheet)+'</div></article>';
+    return '<article class="vehicle-card" data-row-index="'+rows.indexOf(row)+'" style="animation-delay:'+Math.min(i%10,9)*22+'ms"><div class="vehicle-card-head"><strong>'+escapeHtml(title)+'</strong><span>'+escapeHtml(tripLabel)+'</span></div><div class="card-section-title">▣ VEHICLE INFORMATION</div><div class="vehicle-fields">'+renderFields(row,vehicleCols)+'</div>'+(deviceCols.length?'<div class="card-section-title device">◉ DEVICE INFORMATION <span style="margin-left:auto;color:'+(device.includes("offline")?"#e45e91":"#19a887")+'">'+escapeHtml(deviceLabel)+'</span></div><div class="vehicle-fields">'+renderFields(row,deviceCols,"device-field")+'</div>':"")+(remarkCols.length?'<div class="card-section-title">✎ REMARKS / NOTES</div><div class="vehicle-fields">'+renderFields(row,remarkCols)+'</div>':"")+'<div class="vehicle-card-foot">Record '+(rows.indexOf(row)+1)+' · '+escapeHtml(activeSheet)+'</div></article>';
    }).join("")+'</div>';
   }
   $("record-count").textContent=filtered.length+" vehicle cards"+(hubFilter?" · "+hubFilter:"")+(q?" · search applied":"");
@@ -128,7 +158,26 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
   $("hub-cards").querySelectorAll("[data-hub]").forEach(b=>b.addEventListener("click",()=>{hubFilter=b.dataset.hub;$("search").value="";renderTable([currentHeaders,...currentRows]);updateHubSelection();}));
  }
  function updateHubSelection(){$("hub-cards").querySelectorAll("[data-hub]").forEach(b=>b.classList.toggle("selected",b.dataset.hub===hubFilter));}
- async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Could not load sheet list.</span>';}}
+
+ function openDataModal(title,subtitle,rows,headers){
+  const modal=$("data-modal");$("modal-title").textContent=title;$("modal-subtitle").textContent=subtitle||"Live Google Sheets records";
+  const render=()=>{
+   const q=norm($("modal-search").value),filtered=rows.filter(row=>!q||row.some(v=>norm(v).includes(q)));
+   $("modal-count").textContent=filtered.length+" of "+rows.length+" records";
+   $("modal-list").innerHTML=filtered.length?filtered.map((row,i)=>{const vi=colIndex(headers,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);const label=vi>=0?row[vi]:row[0]||"Record "+(i+1);return '<article class="modal-record"><h4>'+escapeHtml(label)+'</h4><div class="modal-fields">'+headers.map((h,j)=>String(row[j]??"").trim()?'<div class="modal-field"><small>'+escapeHtml(h)+'</small><strong>'+escapeHtml(row[j])+'</strong></div>':"").join("")+'</div></article>';}).join(""):'<div class="empty">No matching records found.</div>';
+  };
+  $("modal-search").value="";render();$("modal-search").oninput=render;modal.classList.add("open");document.body.style.overflow="hidden";
+ }
+ function closeDataModal(){$("data-modal").classList.remove("open");document.body.style.overflow="";}
+ function rowsForStat(label){
+  const tI=colIndex(currentHeaders,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]),dI=colIndex(currentHeaders,[/device\\s*status/i,/tracker\\s*status/i]);
+  if(label==="ON TRIP")return currentRows.filter(r=>getStatus(r,tI).includes("on trip"));
+  if(label==="OFF TRIP")return currentRows.filter(r=>getStatus(r,tI).includes("off trip"));
+  if(label==="DEVICE ONLINE")return currentRows.filter(r=>getStatus(r,dI).includes("online")&&!getStatus(r,dI).includes("offline"));
+  if(label==="DEVICE OFFLINE")return currentRows.filter(r=>getStatus(r,dI).includes("offline"));
+  return currentRows;
+ }
+\n async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Could not load sheet list.</span>';}}
  $("refresh").addEventListener("click",refreshAll);
  $("search").addEventListener("input",()=>renderTable([currentHeaders,...currentRows]));
  $("clear").addEventListener("click",()=>{$("search").value="";hubFilter="";renderTable([currentHeaders,...currentRows]);updateHubSelection();});
@@ -136,7 +185,19 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
  $("nav-overview").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
  $("nav-main").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
  $("nav-daily").addEventListener("click",()=>{hubFilter="";const daily=sheetNames.find(s=>/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s));if(daily)loadSheet(daily);else $("table-subtitle").textContent="No date-specific sheets found.";});
- refreshAll();setInterval(refreshAll,60000);
+
+ $("modal-close").addEventListener("click",closeDataModal);
+ $("data-modal").addEventListener("click",e=>{if(e.target===$("data-modal"))closeDataModal();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDataModal();});
+ document.addEventListener("click",e=>{
+  const stat=e.target.closest(".stat");
+  if(stat){const label=stat.querySelector("small")?.textContent.trim()||"TOTAL VEHICLES";if(label==="DATE SHEETS"){openDataModal("Automatically Detected Date Sheets",sheetNames.length+" sheets found",sheetNames.map(n=>[n]),["Sheet Name"]);$("modal-list").querySelectorAll(".modal-record").forEach((el,i)=>el.addEventListener("click",()=>{closeDataModal();loadSheet(sheetNames[i]);}));return;}const rows=rowsForStat(label);openDataModal(label,rows.length+" matching records · "+activeSheet,rows,currentHeaders);return;}
+  const hub=e.target.closest(".hub-card");
+  if(hub){const idx=colIndex(currentHeaders,[/using\\s*hub/i,/hub/i,/warehouse/i]);const name=hub.dataset.hub;const rows=idx>=0?currentRows.filter(r=>norm(r[idx])===norm(name)):[];openDataModal(name,rows.length+" vehicles in this hub",rows,currentHeaders);return;}
+  const vehicle=e.target.closest(".vehicle-card");
+  if(vehicle){const row=currentRows[Number(vehicle.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);}
+ });
+\n refreshAll();setInterval(refreshAll,60000);
 })();
 </script>
 </body></html>
