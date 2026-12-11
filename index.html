@@ -1,251 +1,142 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081a35">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/favicon.svg">
-  <title>Shuvos Insite Hub | Fleet Monitoring</title>
-  <style>
-:root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#172b4d;background:#f3f6fb;font-synthesis:none;scroll-behavior:smooth}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f3f6fb;color:#172b4d}button,input,select{font:inherit}
-.app{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}
-aside{background:#102b50;color:#eaf2ff;padding:26px 18px;display:flex;flex-direction:column;gap:30px;box-shadow:5px 0 24px #122b4b12}
-.brand{display:flex;align-items:center;gap:12px;padding:2px 7px}.brand-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#42b9f5,#2468d9);display:grid;place-items:center;font-weight:900;font-size:23px;color:#fff;box-shadow:0 7px 18px #167de444}
-.brand strong{display:block;font-size:14px;letter-spacing:.55px;color:#fff}.brand small{display:block;color:#9fb8d6;font-size:11px;margin-top:4px}
-.nav-label{color:#7794b7;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:-19px}
-nav{display:grid;gap:7px}nav button{border:0;color:#b5c8df;background:transparent;text-align:left;padding:13px 14px;border-radius:10px;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:13px;transition:.2s}
-nav button span:first-child{width:20px;text-align:center;font-size:16px}nav button.active,nav button:hover{background:#1c4778;color:#fff}nav button.active{box-shadow:inset 3px 0 #57c5ff}
-.side-note{margin-top:auto;color:#86a1c1;font-size:11px;line-height:1.8;padding:13px;border-top:1px solid #ffffff16}
-main{min-width:0;padding:30px clamp(18px,3vw,42px) 48px;max-width:1800px;width:100%;margin:0 auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
-.eyebrow{font-size:10px;color:#2585c8;letter-spacing:1.5px;font-weight:800}.topbar h1{font-size:clamp(23px,2.5vw,30px);margin:6px 0 0;letter-spacing:-.7px;color:#152f52}
-.actions{display:flex;gap:10px;align-items:center}.status{font-size:11px;color:#4e6684;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e1e8f1;border-radius:99px;padding:9px 12px}.dot{width:8px;height:8px;background:#20b981;border-radius:50%;box-shadow:0 0 0 4px #20b9811b}
-.btn{border:1px solid #d6e0ec;color:#34506f;background:#fff;border-radius:9px;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:650;transition:.2s}.btn:hover{border-color:#8ebbe0;background:#f8fbff;transform:translateY(-1px)}.btn.primary{background:#2377d5;border-color:#2377d5;color:white}
-.hero{border:0;border-radius:16px;padding:26px 30px;background:linear-gradient(105deg,#123b68,#1c5b91 65%,#2479b5);position:relative;overflow:hidden;margin-bottom:22px;box-shadow:0 12px 26px #1a56851c}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff2a;border-radius:50%;right:8%;top:-125px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08}
-.hero h2{font-size:clamp(21px,2.4vw,29px);margin:0 0 8px;position:relative;z-index:1;color:#fff;letter-spacing:.2px}.hero p{color:#d3e7f8;margin:0;font-size:12px;position:relative;z-index:1}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:20px 0 27px}
-.stat{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:16px 17px;box-shadow:0 3px 12px #17375e08;position:relative;overflow:hidden;transition:.2s}
-.stat:hover{transform:translateY(-3px);box-shadow:0 9px 22px #17375e12;border-color:#c9dced}.stat small{color:#7588a1;font-size:9px;font-weight:800;letter-spacing:.75px}.stat strong{display:block;font-size:27px;margin-top:8px;letter-spacing:-.7px;color:#193a60;font-variant-numeric:tabular-nums}.stat em{font-style:normal;color:#8b9bb0;font-size:10px}
-.hub-section{margin:24px 0 27px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 2px 13px}.section-heading h2{font-size:19px;margin:5px 0 3px;color:#193a60}.section-heading p{font-size:11px;color:#8091a8;margin:0}
-.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:11px}
-.hub-card{border:1px solid #e0e8f1;border-radius:12px;padding:15px;background:#fff;cursor:pointer;text-align:left;color:#243e5c;transition:.2s;box-shadow:0 3px 12px #17375e08}
-.hub-card:hover,.hub-card.selected{transform:translateY(-2px);border-color:#75b7e7;box-shadow:0 9px 22px #1b6fa51a}.hub-card.selected{background:#f1f8ff}
-.hub-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.hub-card-top strong{font-size:12px;overflow-wrap:anywhere;color:#35516f}.hub-card-top span{color:#5c9fd1}
-.hub-total{font-size:25px;font-weight:800;color:#176eb5;margin:10px 0 8px}.hub-total small{font-size:10px;color:#8294a9;font-weight:500}
-.hub-breakdown{display:flex;gap:6px;flex-wrap:wrap}.hub-breakdown span{font-size:9px;padding:5px 8px;border-radius:6px;background:#f2f6fa;color:#61768e;border:1px solid #e6edf4}
-.panel{background:#fff;border:1px solid #e2e9f1;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #17375e08}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid #edf1f6;background:#fff}.panel-head h3{margin:0;font-size:15px;color:#1b3b60}.panel-head p{margin:4px 0 0;color:#8a9aaf;font-size:10px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input,.tools select{background:#f8fafd;color:#34506f;border:1px solid #dce5ef;border-radius:8px;padding:9px 11px;min-width:160px;outline:none;font-size:11px}.tools input:focus,.tools select:focus{border-color:#6daee0;box-shadow:0 0 0 3px #3199ff15}
-.sheet-strip{display:flex;gap:7px;overflow:auto;padding:12px 17px;border-bottom:1px solid #edf1f6;background:#fbfcfe}
-.sheet-chip{white-space:nowrap;border:1px solid #e0e8f1;background:#fff;color:#60758e;border-radius:7px;padding:7px 11px;font-size:10px;cursor:pointer;transition:.2s}.sheet-chip:hover{border-color:#9ac5e7;color:#216da9}.sheet-chip.active{background:#e9f4fd;border-color:#9cc9eb;color:#176ba9;font-weight:700}
-.table-wrap{max-height:none;overflow:visible;padding:16px}.vehicle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:13px}
-.vehicle-card{position:relative;overflow:hidden;border:1px solid #e0e8f1;border-radius:12px;background:#fff;padding:15px;box-shadow:0 3px 12px #17375e08;transition:transform .2s,border-color .2s,box-shadow .2s;animation:riseIn .35s both}
-.vehicle-card:hover{transform:translateY(-2px);border-color:#a8cde8;box-shadow:0 10px 22px #17375e12}
-.vehicle-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#2d8acb}
-.vehicle-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:1px 2px 12px 7px;border-bottom:1px solid #edf1f6;margin-bottom:10px}
-.vehicle-card-head strong{font-size:15px;color:#183b61;letter-spacing:.1px;overflow-wrap:anywhere}.vehicle-card-head span{font-size:9px;color:#1e72ad;background:#edf6fd;border:1px solid #d7eaf8;border-radius:5px;padding:5px 8px;white-space:nowrap}
-.card-section-title{display:flex;align-items:center;gap:7px;color:#397cae;font-size:9px;font-weight:800;letter-spacing:.7px;margin:12px 0 7px;padding-left:2px}.card-section-title.device{color:#6b7fa8}
-.vehicle-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.vehicle-field{min-width:0;padding:8px 9px;border-radius:7px;background:#f7f9fc;border:1px solid #edf1f6}.vehicle-field small{display:block;color:#8798ac;font-size:9px;margin-bottom:4px;letter-spacing:.15px}.vehicle-field strong{display:block;color:#334e6d;font-size:11px;font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
-.vehicle-field.device-field{background:#f2f7fc;border-color:#e4edf6}.vehicle-field.remark-field{grid-column:1/-1}
-.vehicle-card-foot{margin-top:11px;padding-top:9px;border-top:1px solid #edf1f6;color:#9aa8b8;font-size:9px}
-.empty{padding:34px;text-align:center;color:#8798ad;font-size:12px}.error{color:#c94d58}.footer{padding:12px 17px;color:#92a0b2;font-size:10px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #edf1f6}
-@keyframes riseIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:13px 15px;gap:12px;border-right:0;border-bottom:1px solid #dce5ef}.brand{padding:0 5px}.brand strong{color:#fff}nav{display:flex;overflow:auto}.nav-label,.side-note{display:none}nav button{white-space:nowrap;padding:9px 11px}main{padding-top:20px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){main{padding:17px 12px 32px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.hero{padding:21px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.panel-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.tools input{flex:1;min-width:0;width:100%}.section-heading{align-items:flex-start}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-card{padding:11px}.vehicle-grid{grid-template-columns:1fr;gap:10px}.vehicle-card{padding:13px}.vehicle-fields{gap:7px}}
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111936"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Shuvos Insite Hub | Fleet Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{font-family:'DM Sans',system-ui,sans-serif;color:#20294a;background:#f5f7ff;font-synthesis:none;--ink:#20294a;--muted:#8791ad;--line:#e9ebf5;--purple:#7657ee;--blue:#3989f7;--cyan:#21b8d5;--pink:#ed65a6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#e8e5ff 0,transparent 34%),radial-gradient(ellipse at 5% 70%,#e4f6ff 0,transparent 30%),#f7f8fd}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:264px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;padding:25px 17px 18px;background:linear-gradient(165deg,#171e43 0%,#24265a 52%,#293d79 100%);color:#fff;display:flex;flex-direction:column;gap:27px;overflow:auto;box-shadow:12px 0 40px #28305a15;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 8px}.brand-mark{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font:800 23px Manrope;color:white;background:linear-gradient(140deg,#37d6d0,#477cf5 55%,#a45cf2);box-shadow:0 8px 22px #4c8bf966;position:relative}.brand-mark:after{content:"";position:absolute;inset:-4px;border:1px solid #a9b9ff66;border-radius:18px}
+.brand strong{display:block;font:800 13px Manrope;letter-spacing:.7px}.brand small{display:block;font-size:10px;color:#b8c6eb;margin-top:4px}
+.nav-label{font-size:9px;letter-spacing:1.7px;color:#8f9dca;font-weight:800;padding:0 12px;margin-bottom:-17px}nav{display:grid;gap:7px}
+nav button{border:1px solid transparent;background:transparent;color:#bdc8e8;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;transition:.2s}
+nav button .nav-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#ffffff12;font-size:14px}
+nav button:hover{background:#ffffff10;color:#fff;transform:translateX(2px)}nav button.active{background:linear-gradient(100deg,#725bf0,#4d75e8);color:#fff;box-shadow:0 8px 20px #11143c55}
+.side-bottom{margin-top:auto;border:1px solid #ffffff1c;background:#ffffff0b;border-radius:13px;padding:13px;color:#c1cbed;font-size:10px;line-height:1.8}.side-bottom b{color:#fff}
+main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px,3vw,43px) 46px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#8068e9}.topbar h1{font:800 clamp(23px,2.6vw,31px) Manrope;margin:5px 0 0;letter-spacing:-1px;color:#20294a}
+.actions{display:flex;align-items:center;gap:9px}.connection{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #e5e8f3;background:#fff;border-radius:99px;font-size:10px;color:#65718d;box-shadow:0 3px 12px #293a7010}.dot{width:7px;height:7px;border-radius:50%;background:#22c78b;box-shadow:0 0 0 4px #22c78b20}
+.btn{border:1px solid #e2e6f2;background:#fff;color:#53617f;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:700;box-shadow:0 3px 10px #293a7008;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 16px #293a7015}.btn.primary{color:#fff;border:0;background:linear-gradient(105deg,#7557ed,#4a82ef)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;padding:27px 30px;margin-bottom:20px;color:#fff;background:linear-gradient(110deg,#3e3e9c 0%,#5b55d9 45%,#3a9ed0 100%);box-shadow:0 15px 32px #5956ca2c}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;border:1px solid #ffffff28}.hero:before{width:250px;height:250px;right:10%;top:-160px;box-shadow:0 0 0 30px #ffffff0a,0 0 0 65px #ffffff08}.hero:after{width:150px;height:150px;right:-30px;bottom:-110px;box-shadow:0 0 0 25px #ffffff0a}
+.hero-kicker{font-size:9px;letter-spacing:1.8px;font-weight:800;color:#d9e5ff}.hero h2{font:800 clamp(22px,2.5vw,29px) Manrope;margin:8px 0 7px;letter-spacing:-.5px}.hero p{font-size:11px;color:#e2eaff;margin:0;max-width:650px}.hero-tag{position:absolute;right:28px;bottom:24px;border:1px solid #ffffff3b;background:#ffffff18;border-radius:99px;padding:8px 12px;font-size:9px;color:#fff;backdrop-filter:blur(8px)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:19px 0 26px}.stat{position:relative;overflow:hidden;background:#fff;border:1px solid #eaecf5;border-radius:14px;padding:15px 15px 14px;box-shadow:0 5px 16px #293a7008;transition:.22s}.stat:hover{transform:translateY(-4px);box-shadow:0 12px 24px #293a7014}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:5px}.stat small{font-size:9px;font-weight:800;letter-spacing:.55px;color:#8790aa}.stat-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-size:13px}.stat strong{display:block;font:800 26px Manrope;color:#252e50;margin-top:9px;letter-spacing:-1px}.stat em{display:block;font-style:normal;font-size:9px;color:#a0a8bd;margin-top:3px}.stat:nth-child(1) .stat-icon{background:#f0ebff;color:#7657ee}.stat:nth-child(2) .stat-icon{background:#e7f9f2;color:#19a977}.stat:nth-child(3) .stat-icon{background:#fff1e9;color:#e88b45}.stat:nth-child(4) .stat-icon{background:#e9f3ff;color:#3989f7}.stat:nth-child(5) .stat-icon{background:#ffedf3;color:#e45e91}.stat:nth-child(6) .stat-icon{background:#e8fafd;color:#21a9c7}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 2px 12px}.section-head h2{font:800 17px Manrope;margin:4px 0;color:#273154}.section-head p{margin:0;color:#909ab2;font-size:10px}.section-kicker{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#8873e8}
+.hub-section{margin:23px 0 26px}.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:11px}.hub-card{position:relative;overflow:hidden;text-align:left;background:#fff;border:1px solid #e8eaf4;border-radius:13px;padding:14px;color:#293453;box-shadow:0 4px 14px #293a7008;transition:.2s;animation:rise .35s both}.hub-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#8065f1,#36b6d5)}.hub-card:hover,.hub-card.selected{transform:translateY(-3px);border-color:#b9b0f5;box-shadow:0 10px 22px #5e56b31b}.hub-card.selected{background:#f7f5ff}.hub-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.hub-card-top strong{font-size:11px;overflow-wrap:anywhere}.hub-card-top span{color:#8973e9}.hub-total{font:800 25px Manrope;color:#6555d9;margin:9px 0 8px}.hub-total small{font:500 9px 'DM Sans';color:#939cb2}.hub-breakdown{display:flex;gap:6px;flex-wrap:wrap}.hub-breakdown span{font-size:9px;padding:5px 7px;border-radius:6px;background:#f4f5fb;color:#73809b}
+.panel{background:#fff;border:1px solid #e8eaf3;border-radius:15px;overflow:hidden;box-shadow:0 7px 22px #293a7009}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #eef0f6}.panel-head h3{font:800 14px Manrope;margin:0;color:#293453}.panel-head p{font-size:10px;color:#9aa3b8;margin:4px 0 0}.tools{display:flex;gap:7px;flex-wrap:wrap}.tools input{min-width:210px;background:#f8f9fd;border:1px solid #e5e8f1;border-radius:8px;padding:9px 11px;font-size:10px;outline:none;color:#394564}.tools input:focus{border-color:#9d8bf1;box-shadow:0 0 0 3px #8065f118}
+.sheet-strip{display:flex;gap:7px;padding:11px 15px;border-bottom:1px solid #eef0f6;background:#fcfcff;overflow:auto}.sheet-chip{white-space:nowrap;border:1px solid #e6e8f2;background:#fff;color:#7b86a0;border-radius:7px;padding:7px 10px;font-size:9px;font-weight:600;transition:.18s}.sheet-chip:hover{border-color:#b6aaf4;color:#6756d2}.sheet-chip.active{background:linear-gradient(105deg,#7658eb,#527be8);border-color:transparent;color:white;box-shadow:0 4px 10px #6555d933}
+.table-wrap{padding:15px}.vehicle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}.vehicle-card{position:relative;overflow:hidden;border:1px solid #e8eaf3;border-radius:12px;background:linear-gradient(155deg,#fff,#fcfcff);padding:14px;box-shadow:0 3px 12px #293a7008;transition:.2s;animation:rise .35s both}.vehicle-card:hover{transform:translateY(-3px);border-color:#c8c0f4;box-shadow:0 10px 22px #5147a316}.vehicle-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#7b5bed,#39b7d2)}
+.vehicle-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:1px 2px 11px 7px;border-bottom:1px solid #eff0f6;margin-bottom:10px}.vehicle-card-head strong{font:800 14px Manrope;color:#293453;overflow-wrap:anywhere}.vehicle-card-head span{font-size:8px;font-weight:800;color:#5c56c6;background:#f0edff;border:1px solid #e6e0ff;border-radius:5px;padding:5px 7px;white-space:nowrap}
+.card-section-title{display:flex;align-items:center;gap:6px;color:#7060d6;font-size:9px;font-weight:800;letter-spacing:.7px;margin:11px 0 7px;padding-left:2px}.card-section-title.device{color:#299bb3}.vehicle-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vehicle-field{min-width:0;padding:7px 8px;border-radius:7px;background:#f7f8fc;border:1px solid #eff0f6}.vehicle-field small{display:block;color:#929bb0;font-size:8px;margin-bottom:4px}.vehicle-field strong{display:block;color:#3a4564;font-size:10px;font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.45}.vehicle-field.device-field{background:#f1fafd;border-color:#e2f2f6}.vehicle-field.remark-field{grid-column:1/-1}.vehicle-card-foot{margin-top:10px;padding-top:8px;border-top:1px solid #eff0f6;color:#a1a9bb;font-size:8px}
+.empty{padding:35px 15px;text-align:center;color:#929bb0;font-size:11px}.error{color:#d14c68}.footer{padding:11px 16px;border-top:1px solid #eef0f6;color:#a0a8bb;font-size:9px;display:flex;justify-content:space-between;gap:10px}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1250px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;padding:13px 15px;gap:12px;overflow:visible}.brand{padding:0 5px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:8px 10px}.nav-label,.side-bottom{display:none}main{padding-top:19px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:16px 11px 30px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.hero{padding:22px 19px}.hero-tag{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.section-head{align-items:flex-start}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-card{padding:11px}.panel-head{align-items:flex-start;flex-direction:column}.tools,.tools input{width:100%}.tools input{min-width:0}.table-wrap{padding:10px}.vehicle-grid{grid-template-columns:1fr;gap:9px}.vehicle-card{padding:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-  </style>
+</style>
 </head>
 <body>
 <div class="app">
-  <aside>
-    <div class="brand"><div class="brand-mark">S</div><div><strong>SHUVOS INSITE HUB</strong><small>Fleet Monitoring Dashboard</small></div></div>
-    <div class="nav-label">WORKSPACE</div>
-    <nav>
-      <button class="active" id="nav-overview"><span>▦</span> Overview</button>
-      <button id="nav-main"><span>▤</span> Regular Present-Absent</button>
-      <button id="nav-daily"><span>▣</span> Daily Date Sheets</button>
-    </nav>
-    <div class="side-note">Live data connection<br>Google Sheets · Cloudflare Worker<br><br>Shuvos Insite Hub</div>
-  </aside>
-  <main>
-    <header class="topbar">
-      <div><div class="eyebrow">FLEET INTELLIGENCE / OPERATIONS</div><h1 id="page-title">Overview Dashboard</h1></div>
-      <div class="actions"><div class="status"><i class="dot"></i><span id="connection">Connecting…</span></div><button class="btn" id="refresh">↻ Refresh</button></div>
-    </header>
-    <section class="hero"><h2>সবার আগে সবখানে</h2><p>Shuvos Insite Hub — fleet visibility, daily presence and device monitoring in one place.</p></section>
-    <section class="stats">
-      <div class="stat"><small>TOTAL VEHICLES</small><strong id="total">—</strong><em>Regular Present-Absent</em></div>
-      <div class="stat"><small>ON TRIP</small><strong id="on-trip">—</strong><em>Vehicle trip status</em></div>
-      <div class="stat"><small>OFF TRIP</small><strong id="off-trip">—</strong><em>Vehicle trip status</em></div>
-      <div class="stat"><small>DEVICE ONLINE</small><strong id="device-online">—</strong><em>Tracking devices</em></div>
-      <div class="stat"><small>DEVICE OFFLINE</small><strong id="device-offline">—</strong><em>Tracking devices</em></div>
-      <div class="stat"><small>DATE SHEETS</small><strong id="sheet-count">—</strong><em>Auto detected</em></div>
-    </section>
-    <section class="hub-section">
-      <div class="section-heading"><div><span class="eyebrow">HUB-WISE FLEET</span><h2>Hub Vehicle Overview</h2><p>প্রতিটি Hub-এ কতগুলো গাড়ি আছে</p></div><button class="btn" id="hub-clear">All Hubs</button></div>
-      <div class="hub-grid" id="hub-cards"><div class="empty">Loading hub summary…</div></div>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><div><h3 id="table-title">Regular Present-Absent</h3><p id="table-subtitle">Live spreadsheet records</p></div><div class="tools"><input id="search" type="search" placeholder="Search vehicle, hub, status…"><button class="btn" id="clear">Clear</button></div></div>
-      <div class="sheet-strip" id="sheets"><span class="empty">Loading sheet list…</span></div>
-      <div class="table-wrap" id="table"><div class="empty">Loading Google Sheets data…</div></div>
-      <div class="footer"><span id="record-count">Waiting for data</span><span>Auto refresh: 60 seconds</span></div>
-    </section>
-  </main>
+<aside>
+ <div class="brand"><div class="brand-mark">S</div><div><strong>SHUVOS INSITE HUB</strong><small>Fleet Intelligence Platform</small></div></div>
+ <div class="nav-label">MAIN WORKSPACE</div>
+ <nav>
+  <button class="active" id="nav-overview"><span class="nav-icon">◫</span>Overview Dashboard</button>
+  <button id="nav-main"><span class="nav-icon">▤</span>Regular Present-Absent</button>
+  <button id="nav-daily"><span class="nav-icon">▦</span>Daily Date Sheets</button>
+ </nav>
+ <div class="side-bottom"><b>LIVE DATA CONNECTION</b><br>Google Sheets · Cloudflare Worker<br>Auto sync every 60 seconds<br><br>© Shuvos Insite Hub</div>
+</aside>
+<main>
+ <header class="topbar">
+  <div><div class="eyebrow">FLEET INTELLIGENCE / OPERATIONS CENTER</div><h1 id="page-title">Overview Dashboard</h1></div>
+  <div class="actions"><div class="connection"><i class="dot"></i><span id="connection">Connecting…</span></div><button class="btn primary" id="refresh">↻ &nbsp;Refresh Data</button></div>
+ </header>
+ <section class="hero"><div class="hero-kicker">WELCOME TO YOUR OPERATIONS HUB</div><h2>সবার আগে সবখানে</h2><p>All your fleet information, vehicle presence and tracking device status — organized in one intelligent dashboard.</p><div class="hero-tag">✦ &nbsp; SHUVOS INSITE HUB</div></section>
+ <section class="stats">
+  <div class="stat"><div class="stat-top"><small>TOTAL VEHICLES</small><span class="stat-icon">🚚</span></div><strong id="total">—</strong><em>Registered vehicles</em></div>
+  <div class="stat"><div class="stat-top"><small>ON TRIP</small><span class="stat-icon">↗</span></div><strong id="on-trip">—</strong><em>Currently on trip</em></div>
+  <div class="stat"><div class="stat-top"><small>OFF TRIP</small><span class="stat-icon">⌂</span></div><strong id="off-trip">—</strong><em>Currently off trip</em></div>
+  <div class="stat"><div class="stat-top"><small>DEVICE ONLINE</small><span class="stat-icon">◉</span></div><strong id="device-online">—</strong><em>Tracking devices online</em></div>
+  <div class="stat"><div class="stat-top"><small>DEVICE OFFLINE</small><span class="stat-icon">◎</span></div><strong id="device-offline">—</strong><em>Needs attention</em></div>
+  <div class="stat"><div class="stat-top"><small>DATE SHEETS</small><span class="stat-icon">▦</span></div><strong id="sheet-count">—</strong><em>Automatically detected</em></div>
+ </section>
+ <section class="hub-section"><div class="section-head"><div><div class="section-kicker">LOCATION OVERVIEW</div><h2>Hub-wise Vehicle Overview</h2><p>প্রতিটি Hub-এ কতগুলো গাড়ি আছে এবং Trip Status</p></div><button class="btn" id="hub-clear">All Hubs</button></div><div class="hub-grid" id="hub-cards"><div class="empty">Loading hub summary…</div></div></section>
+ <section class="panel">
+  <div class="panel-head"><div><h3 id="table-title">Regular Present-Absent</h3><p id="table-subtitle">Live Google Sheets records</p></div><div class="tools"><input id="search" type="search" placeholder="⌕  Search vehicle, hub, device or status…"><button class="btn" id="clear">Clear Filter</button></div></div>
+  <div class="sheet-strip" id="sheets"><span class="empty">Loading date sheets…</span></div>
+  <div class="table-wrap" id="table"><div class="empty">Connecting to Google Sheets…</div></div>
+  <div class="footer"><span id="record-count">Waiting for data</span><span>Live sync · 60 sec</span></div>
+ </section>
+</main>
 </div>
 <script>
 (() => {
-  const API = "https://shuvos-insite-hub-api.shuvorajofficial.workers.dev";
-  const MAIN = "Regular Present-Absent";
-  let sheetNames = [], activeSheet = MAIN, currentRows = [], currentHeaders = [], mainRows = [], hubFilter = "";
-  const $ = id => document.getElementById(id);
-  const norm = v => String(v ?? "").trim().toLowerCase();
-  const setConnection = (ok, message) => { $("connection").textContent = message; $("connection").previousElementSibling.style.background = ok ? "#27d69a" : "#ff7272"; };
-  async function api(path) {
-    const response = await fetch(API + path, { headers: { "Accept": "application/json" } });
-    if (!response.ok) throw new Error("API request failed (" + response.status + ")");
-    const data = await response.json();
-    if (data.status !== "success") throw new Error(data.message || "Unable to load spreadsheet");
-    return data;
+ const API="https://shuvos-insite-hub-api.shuvorajofficial.workers.dev", MAIN="Regular Present-Absent";
+ let sheetNames=[],activeSheet=MAIN,currentRows=[],currentHeaders=[],hubFilter="";
+ const $=id=>document.getElementById(id), norm=v=>String(v??"").trim().toLowerCase();
+ const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function setConnection(ok,msg){$("connection").textContent=msg;$("connection").previousElementSibling.style.background=ok?"#22c78b":"#ee6685";}
+ async function api(path){const res=await fetch(API+path,{headers:{"Accept":"application/json"}});if(!res.ok)throw Error("API request failed ("+res.status+")");const data=await res.json();if(data.status!=="success")throw Error(data.message||"Unable to load spreadsheet");return data;}
+ function findHeaderIndex(values){return values.findIndex(row=>row.some(cell=>/vehicle\s*(no|number)|গাড়ি|গাড়ি/i.test(String(cell))));}
+ function colIndex(headers,patterns){return headers.findIndex(h=>patterns.some(p=>p.test(String(h))));}
+ function getStatus(row,index){return index<0?"":norm(row[index]);}
+ function renderTable(values){
+  const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(c=>String(c??"").trim()!==""));
+  currentHeaders=headers;currentRows=rows;
+  const q=norm($("search").value),hubIndex=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
+  const tripIndex=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
+  const deviceIndex=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
+  const filtered=rows.filter(row=>{const match=!q||row.some(c=>norm(c).includes(q));const hub=hubIndex>=0?String(row[hubIndex]??"").trim():"";return match&&(!hubFilter||norm(hub)===norm(hubFilter));});
+  if(!headers.length){$("table").innerHTML='<div class="empty">No data found in this sheet.</div>';return;}
+  if(!filtered.length){$("table").innerHTML='<div class="empty">No matching records. Try clearing the filter.</div>';}
+  else{
+   const vehicleIndex=colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
+   const deviceCols=headers.map((h,i)=>/device|provider|tracker|imei|sim|gps/i.test(h)?i:-1).filter(i=>i>=0);
+   const remarkCols=headers.map((h,i)=>/remark|note|comment/i.test(h)?i:-1).filter(i=>i>=0);
+   const vehicleCols=headers.map((h,i)=>i).filter(i=>!deviceCols.includes(i)&&!remarkCols.includes(i));
+   const renderFields=(row,indexes,extra="")=>indexes.map(i=>{const val=String(row[i]??"").trim();if(!val)return"";return '<div class="vehicle-field '+extra+(remarkCols.includes(i)?" remark-field":"")+'"><small>'+escapeHtml(headers[i])+'</small><strong>'+escapeHtml(val)+'</strong></div>';}).join("");
+   $("table").innerHTML='<div class="vehicle-grid">'+filtered.map((row,i)=>{
+    const vehicle=vehicleIndex>=0?String(row[vehicleIndex]??"").trim():"",title=vehicle||String(row[0]??"Record "+(i+1)),trip=getStatus(row,tripIndex),device=getStatus(row,deviceIndex);
+    const tripLabel=trip?(trip.includes("on trip")?"ON TRIP":trip.includes("off trip")?"OFF TRIP":String(row[tripIndex])):"VEHICLE";
+    const deviceLabel=device?(device.includes("offline")?"OFFLINE":device.includes("online")?"ONLINE":String(row[deviceIndex])):"DEVICE INFO";
+    return '<article class="vehicle-card" style="animation-delay:'+Math.min(i%10,9)*22+'ms"><div class="vehicle-card-head"><strong>'+escapeHtml(title)+'</strong><span>'+escapeHtml(tripLabel)+'</span></div><div class="card-section-title">▣ VEHICLE INFORMATION</div><div class="vehicle-fields">'+renderFields(row,vehicleCols)+'</div>'+(deviceCols.length?'<div class="card-section-title device">◉ DEVICE INFORMATION <span style="margin-left:auto;color:'+(device.includes("offline")?"#e45e91":"#19a887")+'">'+escapeHtml(deviceLabel)+'</span></div><div class="vehicle-fields">'+renderFields(row,deviceCols,"device-field")+'</div>':"")+(remarkCols.length?'<div class="card-section-title">✎ REMARKS / NOTES</div><div class="vehicle-fields">'+renderFields(row,remarkCols)+'</div>':"")+'<div class="vehicle-card-foot">Record '+(rows.indexOf(row)+1)+' · '+escapeHtml(activeSheet)+'</div></article>';
+   }).join("")+'</div>';
   }
-  function findHeaderIndex(values) {
-    return values.findIndex(row => row.some(cell => /vehicle\s*(no|number)|গাড়ি|গাড়ি/i.test(String(cell))));
-  }
-  function colIndex(headers, patterns) { return headers.findIndex(h => patterns.some(p => p.test(String(h)))); }
-  function getStatus(row, index) { return index < 0 ? "" : norm(row[index]); }
-  function renderTable(values) {
-    const headerIndex = findHeaderIndex(values);
-    const usable = headerIndex >= 0 ? values.slice(headerIndex) : values;
-    const headers = (usable[0] || []).map((v,i) => String(v || "Column " + (i+1)));
-    const rows = usable.slice(1).filter(row => row.some(cell => String(cell ?? "").trim() !== ""));
-    currentHeaders = headers; currentRows = rows;
-    const q = norm($("search").value);
-    const hubIndex = colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
-    const tripIndex = colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
-    const deviceStatusIndex = colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
-    const filtered = rows.filter(row => {
-      const matchesSearch = !q || row.some(cell => norm(cell).includes(q));
-      const hub = hubIndex >= 0 ? String(row[hubIndex] ?? "").trim() : "";
-      return matchesSearch && (!hubFilter || norm(hub) === norm(hubFilter));
-    });
-    if (!headers.length) { $("table").innerHTML = '<div class="empty">No card data found in this sheet.</div>'; return; }
-    if (!filtered.length) {
-      $("table").innerHTML = '<div class="empty">No matching records. Clear search or select All Hubs.</div>';
-    } else {
-      const vehicleIndex = colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
-      const deviceCols = headers.map((h,i) => /device|provider|tracker|imei|sim|gps/i.test(h) ? i : -1).filter(i => i >= 0);
-      const remarkCols = headers.map((h,i) => /remark|note|comment/i.test(h) ? i : -1).filter(i => i >= 0);
-      const vehicleCols = headers.map((h,i) => i).filter(i => !deviceCols.includes(i) && !remarkCols.includes(i));
-      const renderFields = (row, indexes, extraClass="") => indexes.map(i => {
-        const value = String(row[i] ?? "").trim();
-        if (!value) return "";
-        return '<div class="vehicle-field ' + extraClass + (remarkCols.includes(i) ? ' remark-field' : '') + '"><small>' + escapeHtml(headers[i]) + '</small><strong>' + escapeHtml(value) + '</strong></div>';
-      }).join("");
-      const cards = filtered.map((row,index) => {
-        const vehicle = vehicleIndex >= 0 ? String(row[vehicleIndex] ?? "").trim() : "";
-        const title = vehicle || String(row[0] ?? ("Record " + (index+1)));
-        const trip = getStatus(row,tripIndex);
-        const tripLabel = trip ? (trip.includes("on trip") ? "ON TRIP" : trip.includes("off trip") ? "OFF TRIP" : String(row[tripIndex])) : "VEHICLE";
-        const deviceStatus = getStatus(row,deviceStatusIndex);
-        const deviceLabel = deviceStatus ? (deviceStatus.includes("offline") ? "OFFLINE" : deviceStatus.includes("online") ? "ONLINE" : String(row[deviceStatusIndex])) : "DEVICE INFO";
-        const otherIndexes = remarkCols;
-        return '<article class="vehicle-card" style="animation-delay:' + Math.min(index%12,11)*25 + 'ms">' +
-          '<div class="vehicle-card-head"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(tripLabel) + '</span></div>' +
-          '<div class="card-section-title">▣ VEHICLE INFORMATION</div><div class="vehicle-fields">' + renderFields(row,vehicleCols) + '</div>' +
-          (deviceCols.length ? '<div class="card-section-title device">◉ DEVICE INFORMATION <span style="margin-left:auto;color:' + (deviceStatus.includes("offline") ? '#ff9999' : '#6ee2b4') + '">' + escapeHtml(deviceLabel) + '</span></div><div class="vehicle-fields">' + renderFields(row,deviceCols,'device-field') + '</div>' : '') +
-          (otherIndexes.length ? '<div class="card-section-title">✎ REMARKS / NOTES</div><div class="vehicle-fields">' + renderFields(row,otherIndexes) + '</div>' : '') +
-          '<div class="vehicle-card-foot">Record ' + (rows.indexOf(row)+1) + ' · ' + escapeHtml(activeSheet) + '</div></article>';
-      }).join("");
-      $("table").innerHTML = '<div class="vehicle-grid">' + cards + '</div>';
-    }
-    $("record-count").textContent = filtered.length + " vehicle cards" + (hubFilter ? " · " + hubFilter : "") + (q ? " · searched" : "");
-    $("table-subtitle").textContent = activeSheet + " · " + rows.length + " records" + (hubFilter ? " · Hub: " + hubFilter : "");
-  }
-  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  function renderSheetButtons() {
-    $("sheets").innerHTML = sheetNames.map(name => '<button class="sheet-chip ' + (name === activeSheet ? "active" : "") + '" data-sheet="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>').join("");
-    $("sheets").querySelectorAll("button").forEach(button => button.addEventListener("click", () => loadSheet(button.dataset.sheet)));
-  }
-  async function loadSheet(name) {
-    activeSheet = name; $("table").innerHTML = '<div class="empty">Loading ' + escapeHtml(name) + '…</div>';
-    $("table-title").textContent = name; $("page-title").textContent = name === MAIN ? "Overview Dashboard" : "Daily Sheet";
-    renderSheetButtons();
-    try {
-      const data = await api("/sheet?name=" + encodeURIComponent(name));
-      const values = Array.isArray(data.values) ? data.values : [];
-      if (name === MAIN) mainRows = values;
-      renderTable(values);
-      setConnection(true, "Google Sheets Connected");
-      if (name === MAIN) updateStats(values); else { $("hub-cards").innerHTML = '<div class="empty">Hub summary is available on Regular Present-Absent.</div>'; }
-    } catch (error) {
-      $("table").innerHTML = '<div class="empty error">' + escapeHtml(error.message) + '</div>';
-      $("record-count").textContent = "Could not load records"; setConnection(false, "Connection issue");
-    }
-  }
-  function updateStats(values) {
-    const headerIndex = findHeaderIndex(values);
-    const headers = (values[headerIndex] || []).map(String);
-    const rows = headerIndex >= 0 ? values.slice(headerIndex + 1).filter(r => r.some(c => String(c ?? "").trim() !== "")) : [];
-    const tripIndex = colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
-    const deviceIndex = colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
-    const hubIndex = colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
-    let on=0,off=0,online=0,offline=0;
-    rows.forEach(row => {
-      const trip=getStatus(row,tripIndex), device=getStatus(row,deviceIndex);
-      if(trip.includes("on trip")) on++; else if(trip.includes("off trip")) off++;
-      if(device.includes("offline")) offline++; else if(device.includes("online")) online++;
-    });
-    $("total").textContent=rows.length;
-    $("on-trip").textContent=tripIndex>=0?on:"—";
-    $("off-trip").textContent=tripIndex>=0?off:"—";
-    $("device-online").textContent=deviceIndex>=0?online:"—";
-    $("device-offline").textContent=deviceIndex>=0?offline:"—";
-    const groups = new Map();
-    if(hubIndex>=0) rows.forEach(row=>{
-      const name=String(row[hubIndex]??"").trim()||"Hub Not Specified";
-      if(!groups.has(name)) groups.set(name,{total:0,on:0,off:0});
-      const g=groups.get(name);g.total++;
-      const t=getStatus(row,tripIndex);if(t.includes("on trip"))g.on++;else if(t.includes("off trip"))g.off++;
-    });
-    const sorted=[...groups.entries()].sort((a,b)=>b[1].total-a[1].total);
-    $("hub-cards").innerHTML=sorted.length?sorted.map(([name,g],i)=>
-      '<button class="hub-card ' + (hubFilter===name?'selected':'') + '" data-hub="' + escapeHtml(name) + '" style="animation-delay:' + Math.min(i,10)*35 + 'ms"><div class="hub-card-top"><strong>⌖ ' + escapeHtml(name) + '</strong><span>›</span></div><div class="hub-total">' + g.total + ' <small style="font-size:11px;color:#91afd0;font-weight:500">Vehicles</small></div><div class="hub-breakdown"><span>On Trip: ' + g.on + '</span><span>Off Trip: ' + g.off + '</span></div></button>'
-    ).join(""):'<div class="empty">Hub column was not found in the main sheet.</div>';
-    $("hub-cards").querySelectorAll("[data-hub]").forEach(btn=>btn.addEventListener("click",()=>{
-      hubFilter=btn.dataset.hub; $("search").value=""; renderTable([currentHeaders,...currentRows]); updateHubSelection();
-    }));
-  }
-  function updateHubSelection(){
-    $("hub-cards").querySelectorAll("[data-hub]").forEach(btn=>btn.classList.toggle("selected",btn.dataset.hub===hubFilter));
-  }
-  async function refreshAll() {
-    try {
-      const data = await api("/sheets");
-      sheetNames = (data.sheets || []).map(s => typeof s === "string" ? s : s.title || s.name).filter(Boolean);
-      $("sheet-count").textContent = data.totalSheets ?? sheetNames.length;
-      if (!sheetNames.includes(MAIN)) sheetNames.unshift(MAIN);
-      renderSheetButtons(); setConnection(true, "Google Sheets Connected");
-      await loadSheet(sheetNames.includes(activeSheet) ? activeSheet : MAIN);
-    } catch (error) {
-      setConnection(false, "Connection issue");
-      $("table").innerHTML = '<div class="empty error">' + escapeHtml(error.message) + '</div>';
-      $("sheets").innerHTML = '<span class="empty">Could not load sheet list.</span>';
-    }
-  }
-  $("refresh").addEventListener("click", refreshAll);
-  $("search").addEventListener("input", () => renderTable([currentHeaders, ...currentRows]));
-  $("clear").addEventListener("click", () => { $("search").value = ""; hubFilter=""; renderTable([currentHeaders, ...currentRows]); updateHubSelection(); });
-  $("hub-clear").addEventListener("click", () => { hubFilter=""; $("search").value=""; renderTable([currentHeaders,...currentRows]); updateHubSelection(); });
-  $("nav-overview").addEventListener("click", () => { hubFilter=""; loadSheet(MAIN); });
-  $("nav-main").addEventListener("click", () => { hubFilter=""; loadSheet(MAIN); });
-  $("nav-daily").addEventListener("click", () => { hubFilter=""; const daily = sheetNames.find(s => /^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s)); if (daily) loadSheet(daily); else $("table-subtitle").textContent = "No date-specific sheets found."; });
-  refreshAll(); setInterval(refreshAll, 60000);
+  $("record-count").textContent=filtered.length+" vehicle cards"+(hubFilter?" · "+hubFilter:"")+(q?" · search applied":"");
+  $("table-subtitle").textContent=activeSheet+" · "+rows.length+" records"+(hubFilter?" · Hub: "+hubFilter:"");
+ }
+ function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>loadSheet(b.dataset.sheet)));}
+ async function loadSheet(name){
+  activeSheet=name;$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
+  try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");if(name===MAIN)updateStats(values);else $("hub-cards").innerHTML='<div class="empty">Hub overview is available on Regular Present-Absent.</div>';}
+  catch(e){$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("record-count").textContent="Could not load records";setConnection(false,"Connection issue");}
+ }
+ function updateStats(values){
+  const hi=findHeaderIndex(values),headers=(values[hi]||[]).map(String),rows=hi>=0?values.slice(hi+1).filter(r=>r.some(c=>String(c??"").trim()!=="")):[];
+  const tripI=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),deviceI=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]),hubI=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
+  let on=0,off=0,online=0,offline=0;rows.forEach(r=>{const t=getStatus(r,tripI),d=getStatus(r,deviceI);if(t.includes("on trip"))on++;else if(t.includes("off trip"))off++;if(d.includes("offline"))offline++;else if(d.includes("online"))online++;});
+  $("total").textContent=rows.length;$("on-trip").textContent=tripI>=0?on:"—";$("off-trip").textContent=tripI>=0?off:"—";$("device-online").textContent=deviceI>=0?online:"—";$("device-offline").textContent=deviceI>=0?offline:"—";
+  const groups=new Map();if(hubI>=0)rows.forEach(r=>{const n=String(r[hubI]??"").trim()||"Hub Not Specified";if(!groups.has(n))groups.set(n,{total:0,on:0,off:0});const g=groups.get(n);g.total++;const t=getStatus(r,tripI);if(t.includes("on trip"))g.on++;else if(t.includes("off trip"))g.off++;});
+  const sorted=[...groups.entries()].sort((a,b)=>b[1].total-a[1].total);
+  $("hub-cards").innerHTML=sorted.length?sorted.map(([n,g],i)=>'<button class="hub-card '+(hubFilter===n?"selected":"")+'" data-hub="'+escapeHtml(n)+'" style="animation-delay:'+Math.min(i,10)*25+'ms"><div class="hub-card-top"><strong>⌖ &nbsp;'+escapeHtml(n)+'</strong><span>↗</span></div><div class="hub-total">'+g.total+' <small>Vehicles</small></div><div class="hub-breakdown"><span>On Trip: '+g.on+'</span><span>Off Trip: '+g.off+'</span></div></button>').join(""):'<div class="empty">Hub column was not found in the main sheet.</div>';
+  $("hub-cards").querySelectorAll("[data-hub]").forEach(b=>b.addEventListener("click",()=>{hubFilter=b.dataset.hub;$("search").value="";renderTable([currentHeaders,...currentRows]);updateHubSelection();}));
+ }
+ function updateHubSelection(){$("hub-cards").querySelectorAll("[data-hub]").forEach(b=>b.classList.toggle("selected",b.dataset.hub===hubFilter));}
+ async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Could not load sheet list.</span>';}}
+ $("refresh").addEventListener("click",refreshAll);
+ $("search").addEventListener("input",()=>renderTable([currentHeaders,...currentRows]));
+ $("clear").addEventListener("click",()=>{$("search").value="";hubFilter="";renderTable([currentHeaders,...currentRows]);updateHubSelection();});
+ $("hub-clear").addEventListener("click",()=>{$("search").value="";hubFilter="";renderTable([currentHeaders,...currentRows]);updateHubSelection();});
+ $("nav-overview").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
+ $("nav-main").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
+ $("nav-daily").addEventListener("click",()=>{hubFilter="";const daily=sheetNames.find(s=>/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s));if(daily)loadSheet(daily);else $("table-subtitle").textContent="No date-specific sheets found.";});
+ refreshAll();setInterval(refreshAll,60000);
 })();
 </script>
-</body>
-</html>
+</body></html>
