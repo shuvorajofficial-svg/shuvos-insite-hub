@@ -61,7 +61,85 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;padding:13px 15px;gap:12px;overflow:visible}.brand{padding:0 5px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:8px 10px}.nav-label,.side-bottom{display:none}main{padding-top:19px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){main{padding:16px 11px 30px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.hero{padding:22px 19px}.hero-tag{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.section-head{align-items:flex-start}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-card{padding:11px}.panel-head{align-items:flex-start;flex-direction:column}.tools,.tools input{width:100%}.tools input{min-width:0}.table-wrap{padding:10px}.vehicle-grid{grid-template-columns:1fr;gap:9px}.vehicle-card{padding:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
+
+/* Reference-inspired soft lavender dashboard */
+:root{font-family:'DM Sans',system-ui,sans-serif;color:#29234f;background:#f4efff;--ink:#29234f;--muted:#8c83aa}
+body{min-height:100vh;background:radial-gradient(ellipse at 8% 4%,#dfc8ff 0,transparent 33%),radial-gradient(ellipse at 92% 74%,#c5d9ff 0,transparent 38%),linear-gradient(145deg,#f7efff 0%,#f4efff 48%,#e9edff 100%);color:#29234f}
+.app{display:block;min-height:100vh}
+aside{display:none}
+main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 55px;margin:0 auto}
+.topbar{margin:0 0 8px;align-items:center}
+.topbar>div:first-child{display:none}
+.actions{margin-left:auto}
+.connection{background:#ffffffb8;border-color:#e8dcff;color:#766a98}
+.btn{border-radius:99px;background:#ffffffc9;border-color:#e8ddfa;color:#74668f}
+.btn.primary{background:linear-gradient(100deg,#a66bff,#7558f5);box-shadow:0 5px 14px #9b75f344}
+.hero{padding:14px 0 8px;margin:0 0 13px;color:#2c2450;background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.hero:before,.hero:after{display:none}
+.hero-kicker{font-size:8px;letter-spacing:1.7px;color:#9865ef}
+.hero h2{font:800 clamp(25px,3vw,35px) Manrope;letter-spacing:-1.1px;margin:7px 0 8px;color:#29234f}
+.hero h2 .gradient-word{background:linear-gradient(90deg,#5d72ff,#b04df0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:10px;color:#877da5;max-width:720px}
+.hero-tag{display:none}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 25px}
+.stat{min-height:108px;border:1px solid #fff;background:linear-gradient(135deg,#fff 0%,#f0eaff 100%);border-radius:14px;padding:13px 14px 12px;box-shadow:0 5px 15px #8068bf20;cursor:pointer}
+.stat:nth-child(2){background:linear-gradient(135deg,#fff,#e4f7f4)}
+.stat:nth-child(3){background:linear-gradient(135deg,#fff,#eee7ff)}
+.stat:nth-child(4){background:linear-gradient(135deg,#fff,#ffe9ec)}
+.stat:nth-child(5){background:linear-gradient(135deg,#fff,#fce9f2)}
+.stat:nth-child(6){background:linear-gradient(135deg,#fff,#e7efff)}
+.stat:hover{transform:translateY(-4px);box-shadow:0 11px 22px #8068bf2c}
+.stat small{font-size:9px;letter-spacing:.1px;color:#786e98;text-transform:none}
+.stat-icon{width:25px;height:25px;border-radius:8px;background:#fff!important;color:#8967e8!important;box-shadow:0 2px 8px #7d64bd1c}
+.stat strong{font-size:25px;color:#2d2453;margin-top:7px}
+.stat em{font-size:8px;color:#9288aa}
+.section-head{margin-bottom:10px}
+.section-head h2{font-size:14px;color:#312858}
+.section-head p{font-size:9px;color:#9186ad}
+.section-kicker{font-size:8px;color:#9b69ef}
+.hub-section{margin:21px 0 24px}
+.hub-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.hub-card{border:1px solid #fff;border-radius:13px;padding:12px;background:linear-gradient(140deg,#fff,#e8f1ff);box-shadow:0 5px 14px #8068bf1c}
+.hub-card:nth-child(4n+2){background:linear-gradient(140deg,#fff,#fce8f1)}
+.hub-card:nth-child(4n+3){background:linear-gradient(140deg,#fff,#e6f7f2)}
+.hub-card:nth-child(4n+4){background:linear-gradient(140deg,#fff,#fff0df)}
+.hub-card:before{display:none}
+.hub-card-top strong{font-size:9px}
+.hub-total{font-size:23px;color:#6250bd;margin:7px 0}
+.hub-breakdown span{font-size:8px;background:#ffffffb8}
+.panel{border:1px solid #fff;border-radius:15px;background:#ffffffb8;box-shadow:0 6px 18px #8068bf16}
+.panel-head{padding:14px 16px;border-color:#f0eafd}
+.panel-head h3{font-size:12px;color:#332957}
+.panel-head p{font-size:9px}
+.tools input{border-radius:99px;background:#fff;border-color:#e9dffc;padding:10px 14px}
+.sheet-strip{background:#fbf8ff;border-color:#f0eafd}
+.sheet-chip{border-radius:99px;background:#fff;border-color:#e9ddfb;font-size:8px}
+.sheet-chip.active{background:linear-gradient(100deg,#a56cff,#7659f4);box-shadow:0 4px 10px #8f6be633}
+.vehicle-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.vehicle-card{border:1px solid #fff;border-radius:13px;background:linear-gradient(145deg,#fff,#f0eaff);box-shadow:0 5px 14px #8068bf18;padding:12px}
+.vehicle-card:nth-child(4n+2){background:linear-gradient(145deg,#fff,#e7f6f3)}
+.vehicle-card:nth-child(4n+3){background:linear-gradient(145deg,#fff,#fff0e6)}
+.vehicle-card:nth-child(4n+4){background:linear-gradient(145deg,#fff,#fceaf2)}
+.vehicle-card:before{display:none}
+.vehicle-card-head strong{font-size:11px;color:#302650}
+.vehicle-card-head span{background:#f5eaff;color:#8754d5;border-color:#eadcff}
+.card-section-title{font-size:8px;color:#9664e9}
+.card-section-title.device{color:#548caa}
+.vehicle-field{background:#ffffffb8;border-color:#eee7fa}
+.vehicle-field.device-field{background:#f2fbff;border-color:#e4f3f8}
+.vehicle-field small{font-size:7px}.vehicle-field strong{font-size:9px}
+.vehicle-card-foot{font-size:7px}
+.modal-backdrop{background:#3a2a6280}
+.modal{border-radius:17px;border-color:#fff}
+.modal-head{background:linear-gradient(110deg,#f3eaff,#fff0f6)}
+.modal-head small{color:#9361e9}
+.modal-close{border-radius:50%}
+.modal-record{background:linear-gradient(145deg,#fff,#f6f0ff);border-color:#eee5fb}
+.modal-field{background:#f4effb}
+@media(max-width:900px){main{padding-top:17px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-grid,.vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:13px 11px 30px}.topbar{margin-bottom:2px}.actions{width:100%;justify-content:space-between}.hero{padding:9px 1px 8px}.hero h2{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:100px;padding:11px}.hub-grid,.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-card{padding:10px}.panel-head{align-items:flex-start;flex-direction:column}.tools,.tools input{width:100%}.tools input{min-width:0}.table-wrap{padding:9px}}
+@media(max-width:390px){.hub-grid,.vehicle-grid{grid-template-columns:1fr}}
+\n</style>
 </head>
 <body>
 <div class="app">
@@ -77,10 +155,10 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
 </aside>
 <main>
  <header class="topbar">
-  <div><div class="eyebrow">FLEET INTELLIGENCE / OPERATIONS CENTER</div><h1 id="page-title">Overview Dashboard</h1></div>
+  <div><div class="eyebrow">LIVE FLEET COMMAND</div><h1 id="page-title">Overview Dashboard</h1></div>
   <div class="actions"><div class="connection"><i class="dot"></i><span id="connection">Connecting…</span></div><button class="btn primary" id="refresh">↻ &nbsp;Refresh Data</button></div>
  </header>
- <section class="hero"><div class="hero-kicker">WELCOME TO YOUR OPERATIONS HUB</div><h2>সবার আগে সবখানে</h2><p>All your fleet information, vehicle presence and tracking device status — organized in one intelligent dashboard.</p><div class="hero-tag">✦ &nbsp; SHUVOS INSITE HUB</div></section>
+ <section class="hero"><div class="hero-kicker">LIVE FLEET COMMAND</div><h2>Welcome Shuvo, the <span class="gradient-word">Boss of Fleet</span></h2><p>সবার আগে সবখানে · Fleet vehicles, hubs and tracking device intelligence in one place.</p><div class="hero-tag">✦ &nbsp; SHUVOS INSITE HUB</div></section>
  <section class="stats">
   <div class="stat"><div class="stat-top"><small>TOTAL VEHICLES</small><span class="stat-icon">🚚</span></div><strong id="total">—</strong><em>Registered vehicles</em></div>
   <div class="stat"><div class="stat-top"><small>ON TRIP</small><span class="stat-icon">↗</span></div><strong id="on-trip">—</strong><em>Currently on trip</em></div>
