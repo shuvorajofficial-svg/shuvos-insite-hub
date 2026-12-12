@@ -366,7 +366,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 <div class="modal-backdrop" id="data-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
  <section class="modal">
   <header class="modal-head"><div><small>SHUVOS INSITE HUB · DETAILS</small><h2 id="modal-title">Data Details</h2><p id="modal-subtitle">Live Google Sheets records</p></div><button class="modal-close" id="modal-close" aria-label="Close">×</button></header>
-  <div class="modal-tools"><input id="modal-search" type="search" placeholder="⌕  Search inside these records…"></div>
+  <div class="modal-tools"><input id="modal-search" type="search" placeholder="⌕  Search inside these records…"><div class="modal-export-actions"><button class="btn" id="copy-modal-data" type="button">Copy List</button><button class="btn primary" id="download-modal-data" type="button">Download Excel CSV</button></div></div>
   <div class="modal-body"><div class="modal-count" id="modal-count"></div><div class="modal-list" id="modal-list"></div></div>
  </section>
 </div>
@@ -385,20 +385,25 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  function colIndex(headers,patterns){return headers.findIndex(h=>patterns.some(p=>p.test(String(h))));}
  function getStatus(row,index){return index<0?"":norm(row[index]);}
  function workshopStatusIndex(headers,tripIndex,deviceIndex){
-  const candidates=headers.map((h,i)=>({name:norm(h).replace(/[_-]+/g," ").replace(/\s+/g," "),index:i})).filter(x=>x.index!==tripIndex&&x.index!==deviceIndex&&/\bstatus\b/.test(x.name));
-  const preferred=candidates.find(x=>/^(vehicle\s+)?status$/.test(x.name)||/vehicle\s+status|workshop\s+status/.test(x.name));
+  const candidates=headers.map((h,i)=>({name:norm(h).replace(/[_-]+/g," ").replace(/\s+/g," "),index:i})).filter(x=>x.index!==tripIndex&&x.index!==deviceIndex&&(/\bstatus\b|workshop|garage|condition/.test(x.name)));
+  const preferred=candidates.find(x=>/^(vehicle\s+)?status$/.test(x.name)||/vehicle\s+status|workshop\s+status|current\s+status/.test(x.name));
   return (preferred||candidates[0])?.index??-1;
  }
  function isWorkshopStatus(value){
   const v=norm(value).replace(/[_-]+/g," ").replace(/\s+/g," ");
-  return /^(?:(?:in|at)\s+)?workshop$/.test(v);
+  return /workshop|garage/.test(v);
+ }
+ function deviceStatusIndex(headers,rows){
+  const preferred=colIndex(headers,[/device\s*status/i,/tracker\s*status/i,/gps\s*status/i]);
+  if(preferred>=0)return preferred;
+  return headers.findIndex((h,i)=>/device|tracker|gps/i.test(String(h))&&rows.some(r=>/\b(online|offline)\b/i.test(String(r[i]??""))));
  }
  function renderTable(values){
   const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(c=>String(c??"").trim()!==""));
   currentHeaders=headers;currentRows=rows;
   const q=norm($("search").value),hubIndex=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
   const tripIndex=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
-  const deviceIndex=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
+  const deviceIndex=deviceStatusIndex(headers,rows);
   const filtered=rows.filter(row=>{const match=!q||row.some(c=>norm(c).includes(q));const hub=hubIndex>=0?String(row[hubIndex]??"").trim():"";return match&&(!hubFilter||norm(hub)===norm(hubFilter));});
   const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
   currentPage=Math.min(Math.max(1,currentPage),totalPages);
@@ -449,7 +454,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  }
  function updateStats(values){
   const hi=findHeaderIndex(values),headers=(values[hi]||[]).map(String),rows=hi>=0?values.slice(hi+1).filter(r=>r.some(c=>String(c??"").trim()!=="")):[];
-  const tripI=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),deviceI=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]),hubI=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
+  const tripI=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),deviceI=deviceStatusIndex(headers,rows),hubI=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
   const workshopI=workshopStatusIndex(headers,tripI,deviceI);
   const isYes=v=>["yes","true","1"].includes(norm(v)),isNo=v=>["no","false","0"].includes(norm(v));
   const isWorkshop=isWorkshopStatus;
@@ -462,18 +467,36 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  }
  function updateHubSelection(){$("hub-cards").querySelectorAll("[data-hub]").forEach(b=>b.classList.toggle("selected",b.dataset.hub===hubFilter));}
 
+ function visibleModalRows(){
+  const q=norm($("modal-search").value);
+  return (window.__modalExportRows||[]).filter(row=>!q||row.some(v=>norm(v).includes(q)));
+ }
+ function exportModalData(asCopy){
+  const rows=visibleModalRows(),headers=window.__modalExportHeaders||[];
+  if(!rows.length){$("modal-count").textContent="No records to export.";return;}
+  const csvCell=v=>{const s=String(v??"");return '"'+s.replace(/"/g,'""')+'"';};
+  const content=[headers.map(csvCell).join(","),...rows.map(r=>headers.map((_,i)=>csvCell(r[i])).join(","))].join("\r\n");
+  if(asCopy){
+   const tsv=[headers.join("\t"),...rows.map(r=>headers.map((_,i)=>String(r[i]??"").replace(/[\t\r\n]+/g," ")).join("\t"))].join("\n");
+   if(navigator.clipboard?.writeText){navigator.clipboard.writeText(tsv).then(()=>{$("modal-count").textContent=rows.length+" records copied.";}).catch(()=>{$("modal-count").textContent="Copy failed. Use Download Excel CSV.";});}
+   else {$("modal-count").textContent="Clipboard is unavailable. Use Download Excel CSV.";}
+  }else{
+   const blob=new Blob(["\\uFEFF",content],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download="Shuvos-Insite-Hub-"+(activeSheet||"records").replace(/[^a-z0-9_-]+/gi,"-")+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }
+ }
  function openDataModal(title,subtitle,rows,headers){
-  const modal=$("data-modal");$("modal-title").textContent=title;$("modal-subtitle").textContent=subtitle||"Live Google Sheets records";
+  const modal=$("data-modal");window.__modalExportRows=rows;window.__modalExportHeaders=headers;$("modal-title").textContent=title;$("modal-subtitle").textContent=subtitle||"Live Google Sheets records";
   const render=()=>{
    const q=norm($("modal-search").value),filtered=rows.filter(row=>!q||row.some(v=>norm(v).includes(q)));
    $("modal-count").textContent=filtered.length+" of "+rows.length+" records";
    $("modal-list").innerHTML=filtered.length?filtered.map((row,i)=>{const vi=colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);const label=vi>=0?row[vi]:row[0]||"Record "+(i+1);return '<article class="modal-record"><h4>'+escapeHtml(label)+'</h4><div class="modal-fields">'+headers.map((h,j)=>String(row[j]??"").trim()?'<div class="modal-field"><small>'+escapeHtml(h)+'</small><strong>'+escapeHtml(row[j])+'</strong></div>':"").join("")+'</div></article>';}).join(""):'<div class="empty">No matching records found.</div>';
   };
-  $("modal-search").value="";render();$("modal-search").oninput=render;modal.classList.add("open");document.body.style.overflow="hidden";
+  $("modal-search").value="";render();$("modal-search").oninput=render;$("copy-modal-data").onclick=()=>exportModalData(true);$("download-modal-data").onclick=()=>exportModalData(false);modal.classList.add("open");document.body.style.overflow="hidden";
  }
  function closeDataModal(){$("data-modal").classList.remove("open");document.body.style.overflow="";}
  function rowsForStat(label){
-  const tI=colIndex(currentHeaders,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),dI=colIndex(currentHeaders,[/device\s*status/i,/tracker\s*status/i]),wI=workshopStatusIndex(currentHeaders,tI,dI);
+  const tI=colIndex(currentHeaders,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),dI=deviceStatusIndex(currentHeaders,currentRows),wI=workshopStatusIndex(currentHeaders,tI,dI);
   const isYes=v=>["yes","true","1"].includes(norm(v)),isNo=v=>["no","false","0"].includes(norm(v)),isWorkshop=isWorkshopStatus;
   if(label.startsWith("ON TRIP"))return currentRows.filter(r=>isYes(r[tI]));
   if(label.startsWith("OFF TRIP"))return currentRows.filter(r=>isNo(r[tI]));
