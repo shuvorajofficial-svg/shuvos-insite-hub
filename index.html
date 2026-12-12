@@ -161,16 +161,23 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 #app-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff 0,#f6efff 48%,#e8eaff 100%);transition:opacity .55s ease,visibility .55s ease}
 #app-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .loader-content{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;padding:25px}
-.loader-mark{position:relative;width:76px;height:76px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(140deg,#aa70ff,#7357ed);color:#fff;font:800 38px Manrope;box-shadow:0 14px 35px #9470e955;animation:loaderFloat 1.8s ease-in-out infinite}
-.loader-mark:before,.loader-mark:after{content:"";position:absolute;inset:-9px;border:1.5px solid #a77af766;border-radius:30px;animation:loaderPulse 1.8s ease-out infinite}
-.loader-mark:after{animation-delay:.9s}
+.loader-mark{position:relative;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a96eff,#6358e9);color:#fff;box-shadow:0 14px 38px #9470e955;animation:presentFloat 2s ease-in-out infinite}
+.loader-mark:before,.loader-mark:after{content:"";position:absolute;inset:-8px;border:2px solid #9871f477;border-radius:50%;animation:presentOrbit 2.2s linear infinite}
+.loader-mark:after{inset:-15px;border-color:#24bf9270;animation-direction:reverse;animation-duration:3s}
+.loader-check{font:800 43px Manrope;line-height:1;animation:checkPop 1.5s ease-in-out infinite}
 .loader-title{font:800 17px Manrope;color:#302653;letter-spacing:.4px}
-.loader-subtitle{font-size:10px;color:#8b80a8}
-.loader-track{width:170px;height:4px;border-radius:99px;background:#e6dcf8;overflow:hidden;margin-top:3px}
-.loader-track span{display:block;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,#a96eff,#6b61f3);animation:loaderProgress 1.2s ease-in-out infinite}
-@keyframes loaderFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes loaderPulse{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.22);opacity:0}}
-@keyframes loaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+.loader-subtitle{font-size:11px;color:#8b80a8}
+.loader-status-row{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:2px}
+.loader-status{padding:7px 12px;border-radius:30px;font:800 10px Manrope;letter-spacing:.7px;animation:statusGlow 1.8s ease-in-out infinite}
+.loader-status.present{background:#e1f8ee;color:#13845b;box-shadow:0 4px 15px #20b77b22}
+.loader-status.absent{background:#fff0f2;color:#d34d6a;animation-delay:.9s;box-shadow:0 4px 15px #e45e7922}
+.loader-track{width:190px;height:5px;border-radius:99px;background:#e6dcf8;overflow:hidden;margin-top:3px}
+.loader-track span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#25bf91,#9c70ff,#6b61f3);animation:loaderProgress 1.35s ease-in-out infinite}
+@keyframes presentFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes presentOrbit{0%{transform:rotate(0deg) scale(.94);opacity:.9}100%{transform:rotate(360deg) scale(1.08);opacity:.45}}
+@keyframes checkPop{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.88);opacity:.78}}
+@keyframes statusGlow{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-3px);filter:brightness(1.08)}}
+@keyframes loaderProgress{0%{transform:translateX(-120%)}100%{transform:translateX(285%)}}
 @media(max-width:620px){.data-table{min-width:760px}.data-table th,.data-table td{padding:9px 8px}}
 
 
@@ -409,9 +416,10 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 
 <div id="app-loader" aria-label="Loading Shuvos Insite Hub">
  <div class="loader-content">
-  <div class="loader-mark">S</div>
+  <div class="loader-mark"><span class="loader-check">✓</span></div>
   <div class="loader-title">SHUVOS INSITE HUB</div>
-  <div class="loader-subtitle">Preparing your fleet dashboard…</div>
+  <div class="loader-subtitle">Checking vehicle present / absent records…</div>
+  <div class="loader-status-row"><span class="loader-status present">✓ PRESENT</span><span class="loader-status absent">✕ ABSENT</span></div>
   <div class="loader-track"><span></span></div>
  </div>
 </div>
