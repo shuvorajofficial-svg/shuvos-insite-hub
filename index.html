@@ -214,6 +214,95 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 }
 
 </style>
+
+<style id="wide-layout-readable-text">
+/* Wider dashboard canvas and larger, clearer typography */
+main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2vw,58px) 60px!important}
+.hero h2{font-size:clamp(30px,3.1vw,42px)!important}
+.hero p{font-size:14px!important;line-height:1.65}
+.hero-kicker,.section-kicker{font-size:11px!important;letter-spacing:1.8px}
+.connection,.btn{font-size:13px!important;padding:11px 16px!important}
+.stats{gap:15px!important;margin:18px 0 30px!important}
+.stat{min-height:126px!important;padding:17px 18px!important;border-radius:16px!important}
+.stat small{font-size:12px!important;letter-spacing:.25px!important}
+.stat-icon{width:32px!important;height:32px!important;font-size:16px!important}
+.stat strong{font-size:32px!important;margin-top:9px!important}
+.stat em{font-size:11px!important;margin-top:5px!important}
+.section-head{margin-bottom:13px!important}
+.section-head h2{font-size:20px!important}
+.section-head p{font-size:12px!important}
+.hub-grid{gap:14px!important}
+.hub-card{padding:17px!important;border-radius:15px!important}
+.hub-card-top strong{font-size:13px!important}
+.hub-card-top span{font-size:15px!important}
+.hub-total{font-size:30px!important;margin:10px 0!important}
+.hub-total small{font-size:12px!important}
+.hub-breakdown{gap:8px!important}
+.hub-breakdown span{font-size:11px!important;padding:6px 9px!important}
+.panel-head{padding:18px 20px!important}
+.panel-head h3{font-size:17px!important}
+.panel-head p{font-size:12px!important}
+.tools input,.tools .btn{font-size:13px!important;padding:11px 14px!important}
+.sheet-strip{padding:13px 17px!important;gap:9px!important}
+.sheet-chip{font-size:11px!important;padding:9px 13px!important}
+.table-wrap{padding:18px!important}
+.data-table th{font-size:13px!important;padding:13px 14px!important}
+.data-table td{font-size:13px!important;padding:12px 14px!important}
+.status-pill{font-size:11px!important;padding:5px 9px!important}
+.table-hint,.footer{font-size:11px!important}
+.vehicle-grid{gap:14px!important}
+.vehicle-card{padding:16px!important}
+.vehicle-card-head strong{font-size:15px!important}
+.vehicle-card-head span{font-size:10px!important}
+.card-section-title{font-size:10px!important}
+.vehicle-field{padding:9px 10px!important}
+.vehicle-field small{font-size:10px!important}
+.vehicle-field strong{font-size:12px!important}
+.vehicle-card-foot{font-size:10px!important}
+.modal{width:min(1100px,100%)!important}
+.modal-head{padding:22px 24px!important}
+.modal-head h2{font-size:23px!important}
+.modal-head p,.modal-tools input{font-size:13px!important}
+.modal-head small{font-size:11px!important}
+.modal-body{padding:20px 22px!important}
+.modal-record{padding:15px!important}
+.modal-record h4{font-size:15px!important}
+.modal-field{padding:9px!important}
+.modal-field small{font-size:10px!important}
+.modal-field strong{font-size:12px!important}
+.modal-count{font-size:12px!important}
+@media(max-width:900px){
+ main{padding:22px 20px 44px!important}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .hub-grid,.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ main{padding:15px 12px 32px!important}
+ .hero h2{font-size:26px!important}
+ .hero p{font-size:12px!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .stat{min-height:108px!important;padding:12px!important}
+ .stat small{font-size:10px!important}
+ .stat strong{font-size:26px!important}
+ .stat em{font-size:10px!important}
+ .section-head h2{font-size:17px!important}
+ .section-head p{font-size:10px!important}
+ .hub-grid,.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .hub-card{padding:11px!important}
+ .hub-card-top strong{font-size:10px!important}
+ .hub-total{font-size:24px!important}
+ .hub-total small,.hub-breakdown span{font-size:9px!important}
+ .vehicle-card{padding:11px!important}
+ .vehicle-field small{font-size:9px!important}
+ .vehicle-field strong{font-size:10px!important}
+ .panel-head h3{font-size:15px!important}
+ .panel-head p{font-size:10px!important}
+ .sheet-chip{font-size:10px!important}
+ .data-table th,.data-table td{font-size:11px!important;padding:10px!important}
+ .modal-head h2{font-size:19px!important}
+}
+</style>
+
 </head>
 <body>
 
