@@ -208,7 +208,7 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
   <div class="stat"><div class="stat-top"><small>DEVICE OFFLINE</small><span class="stat-icon">◎</span></div><strong id="device-offline">—</strong><em>Needs attention</em></div>
   <div class="stat"><div class="stat-top"><small>DATE SHEETS</small><span class="stat-icon">▦</span></div><strong id="sheet-count">—</strong><em>Automatically detected</em></div>
  </section>
- <section class="hub-section"><div class="section-head"><div><div class="section-kicker">HUB & LOCATION OVERVIEW</div><h2>Vehicle Summary by Hub</h2><p>প্রতিটি Hub-এর গাড়ির সংখ্যা ও Trip Status এক নজরে দেখুন</p></div><button class="btn" id="hub-clear">View All Hubs</button></div><div class="hub-grid" id="hub-cards"><div class="empty">Loading hub information…</div></div></section>
+ <section class="hub-section" id="hub-section"><div class="section-head"><div><div class="section-kicker">HUB & LOCATION OVERVIEW</div><h2>Vehicle Summary by Hub</h2><p>প্রতিটি Hub-এর গাড়ির সংখ্যা ও Trip Status এক নজরে দেখুন</p></div><button class="btn" id="hub-clear">View All Hubs</button></div><div class="hub-grid" id="hub-cards"><div class="empty">Loading hub information…</div></div></section>
  <section class="panel">
   <div class="panel-head"><div><h3 id="table-title">Regular Present-Absent</h3><p id="table-subtitle">Live Google Sheets records</p></div><div class="tools"><input id="search" type="search" placeholder="⌕  Search by vehicle, hub, device or status…"><button class="btn" id="clear">Reset Filters</button></div></div>
   <div class="sheet-strip" id="sheets"><span class="empty">Loading available date sheets…</span></div>
@@ -285,7 +285,7 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
  }
  function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>loadSheet(b.dataset.sheet)));}
  async function loadSheet(name){
-  activeSheet=name;$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
+  activeSheet=name;const isDateSheet=/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(name);$("hub-section").style.display=isDateSheet?"none":"";$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
   try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");updateStats(values);}
   catch(e){$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("record-count").textContent="Could not load records";setConnection(false,"Connection issue");}
  }
