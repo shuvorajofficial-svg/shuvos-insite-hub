@@ -358,6 +358,16 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  .stats .stat,.hub-grid .hub-card{animation:none!important}
  .stats .stat:hover,.hub-grid .hub-card:hover,.hub-grid .hub-card.selected{transform:none!important}
 }
+
+/* Keep every summary and hub card floating in perfect sync */
+.stats .stat,.hub-grid .hub-card{
+  animation-name:cardFloatPremium!important;
+  animation-duration:3.8s!important;
+  animation-timing-function:ease-in-out!important;
+  animation-iteration-count:infinite!important;
+  animation-delay:0s!important;
+}
+.stats .stat:nth-child(n),.hub-grid .hub-card:nth-child(n){animation-delay:0s!important}
 </style>
 </head>
 <body>
