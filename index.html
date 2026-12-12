@@ -56,7 +56,8 @@ main{width:100%;max-width:1800px;min-width:0;margin:auto;padding:28px clamp(17px
 .stat,.hub-card,.vehicle-card{cursor:pointer}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes modalUp{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.modal-backdrop{padding:8px}.modal{max-height:92vh;border-radius:14px}.modal-head{padding:15px}.modal-body{padding:11px}.modal-list{grid-template-columns:1fr}}
-\n@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1250px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;padding:13px 15px;gap:12px;overflow:visible}.brand{padding:0 5px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:8px 10px}.nav-label,.side-bottom{display:none}main{padding-top:19px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){main{padding:16px 11px 30px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%;justify-content:space-between}.hero{padding:22px 19px}.hero-tag{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.section-head{align-items:flex-start}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-card{padding:11px}.panel-head{align-items:flex-start;flex-direction:column}.tools,.tools input{width:100%}.tools input{min-width:0}.table-wrap{padding:10px}.vehicle-grid{grid-template-columns:1fr;gap:9px}.vehicle-card{padding:12px}}
@@ -139,7 +140,8 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 @media(max-width:900px){main{padding-top:17px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-grid,.vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){main{padding:13px 11px 30px}.topbar{margin-bottom:2px}.actions{width:100%;justify-content:space-between}.hero{padding:9px 1px 8px}.hero h2{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:100px;padding:11px}.hub-grid,.vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-card{padding:10px}.panel-head{align-items:flex-start;flex-direction:column}.tools,.tools input{width:100%}.tools input{min-width:0}.table-wrap{padding:9px}}
 @media(max-width:390px){.hub-grid,.vehicle-grid{grid-template-columns:1fr}}
-\n</style>
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -181,7 +183,8 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
   <div class="modal-tools"><input id="modal-search" type="search" placeholder="⌕  Search inside these records…"></div>
   <div class="modal-body"><div class="modal-count" id="modal-count"></div><div class="modal-list" id="modal-list"></div></div>
  </section>
-</div>\n</main>
+</div>
+</main>
 </div>
 <script>
 (() => {
@@ -255,7 +258,8 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
   if(label==="DEVICE OFFLINE")return currentRows.filter(r=>getStatus(r,dI).includes("offline"));
   return currentRows;
  }
-\n async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Could not load sheet list.</span>';}}
+
+ async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Could not load sheet list.</span>';}}
  $("refresh").addEventListener("click",refreshAll);
  $("search").addEventListener("input",()=>renderTable([currentHeaders,...currentRows]));
  $("clear").addEventListener("click",()=>{$("search").value="";hubFilter="";renderTable([currentHeaders,...currentRows]);updateHubSelection();});
@@ -275,7 +279,8 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
   const vehicle=e.target.closest(".vehicle-card");
   if(vehicle){const row=currentRows[Number(vehicle.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);}
  });
-\n refreshAll();setInterval(refreshAll,60000);
+
+ refreshAll();setInterval(refreshAll,60000);
 })();
 </script>
 </body></html>
