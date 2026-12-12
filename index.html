@@ -458,8 +458,8 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   const workshopI=workshopStatusIndex(headers,tripI,deviceI);
   const isYes=v=>["yes","true","1"].includes(norm(v)),isNo=v=>["no","false","0"].includes(norm(v));
   const isWorkshop=isWorkshopStatus;
-  let on=0,off=0,online=0,offline=0,workshop=0;rows.forEach(r=>{const t=getStatus(r,tripI),d=getStatus(r,deviceI);if(isYes(t))on++;else if(isNo(t))off++;if(isWorkshop(r[workshopI]))workshop++;if(d.includes("offline"))offline++;else if(d.includes("online"))online++;});
-  $("total").textContent=rows.length;$("on-trip").textContent=tripI>=0?on:"—";$("off-trip").textContent=tripI>=0?off:"—";$("workshop-count").textContent=workshopI>=0?workshop:"—";$("device-online").textContent=deviceI>=0?online:"—";$("device-offline").textContent=deviceI>=0?offline:"—";
+  let on=0,off=0,online=0,offline=0,workshop=0;rows.forEach(r=>{const t=getStatus(r,tripI),d=getStatus(r,deviceI);if(isYes(t))on++;else if(isNo(t))off++;if(isWorkshop(r[tripI])|| (workshopI>=0&&isWorkshop(r[workshopI])))workshop++;if(d.includes("offline"))offline++;else if(d.includes("online"))online++;});
+  $("total").textContent=rows.length;$("on-trip").textContent=tripI>=0?on:"—";$("off-trip").textContent=tripI>=0?off:"—";$("workshop-count").textContent=(tripI>=0||workshopI>=0)?workshop:"—";$("device-online").textContent=deviceI>=0?online:"—";$("device-offline").textContent=deviceI>=0?offline:"—";
   const groups=new Map();if(hubI>=0)rows.forEach(r=>{const n=String(r[hubI]??"").trim()||"Hub Not Specified";if(!groups.has(n))groups.set(n,{total:0,on:0,off:0});const g=groups.get(n);g.total++;const t=getStatus(r,tripI);if(isYes(t))g.on++;else if(isNo(t))g.off++;});
   const sorted=[...groups.entries()].sort((a,b)=>b[1].total-a[1].total);
   $("hub-cards").innerHTML=sorted.length?sorted.map(([n,g],i)=>'<button class="hub-card '+(hubFilter===n?"selected":"")+'" data-hub="'+escapeHtml(n)+'" style="animation-delay:'+Math.min(i,10)*25+'ms"><div class="hub-card-top"><strong>⌖ &nbsp;'+escapeHtml(n)+'</strong><span>↗</span></div><div class="hub-total">'+g.total+' <small>Vehicles</small></div><div class="hub-breakdown"><span>On Trip: '+g.on+'</span><span>Off Trip: '+g.off+'</span></div></button>').join(""):'<div class="empty">Hub column was not found in the main sheet.</div>';
@@ -500,7 +500,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   const isYes=v=>["yes","true","1"].includes(norm(v)),isNo=v=>["no","false","0"].includes(norm(v)),isWorkshop=isWorkshopStatus;
   if(label.startsWith("ON TRIP"))return currentRows.filter(r=>isYes(r[tI]));
   if(label.startsWith("OFF TRIP"))return currentRows.filter(r=>isNo(r[tI]));
-  if(label==="WORKSHOP")return currentRows.filter(r=>isWorkshop(r[wI]));
+  if(label==="WORKSHOP")return currentRows.filter(r=>isWorkshop(r[tI])||(wI>=0&&isWorkshop(r[wI])));
   if(label==="DEVICE ONLINE")return currentRows.filter(r=>getStatus(r,dI).includes("online")&&!getStatus(r,dI).includes("offline"));
   if(label==="DEVICE OFFLINE")return currentRows.filter(r=>getStatus(r,dI).includes("offline"));
   return currentRows;
