@@ -401,6 +401,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  function renderTable(values){
   const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(c=>String(c??"").trim()!==""));
   currentHeaders=headers;currentRows=rows;
+   const hiddenColumn=/^column\s*11$/i;const hiddenDeviceSummary=/^(device|online|offline|memory\s*fault|gps\s*time\s*fault|gnss\s*module\s*fault|sub\s*total|total)$/i;const displayIndexes=headers.map((h,i)=>hiddenColumn.test(String(h).trim())||hiddenDeviceSummary.test(String(h).trim())?-1:i).filter(i=>i>=0);const displayHeaders=displayIndexes.map(i=>headers[i]);
   const q=norm($("search").value),hubIndex=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
   const tripIndex=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
   const deviceIndex=deviceStatusIndex(headers,rows);
@@ -412,10 +413,10 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   if(!filtered.length){
    $("table").innerHTML='<div class="empty">No matching vehicle records. Adjust your search or reset the filters.</div>';
   }else if(activeSheet===MAIN||/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}$/.test(activeSheet)){
-   const head='<thead><tr>'+headers.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead>';
+   const head='<thead><tr>'+displayHeaders.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead>';
    const body=pageRows.map(row=>{
     const ri=rows.indexOf(row);
-    const cells=headers.map((h,i)=>{
+    const cells=displayIndexes.map(i=>{const h=headers[i];
      const val=String(row[i]??"").trim();
      if(!val)return '<td>—</td>';
      const key=norm(h),v=norm(val);let cls='';
@@ -428,9 +429,9 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
    $("table").innerHTML='<div class="data-table-wrap"><table class="data-table">'+head+'<tbody>'+body+'</tbody></table></div><div class="table-hint">Select any row to view the complete vehicle record. Scroll horizontally to see all columns.</div>'+paginationHtml(filtered.length,totalPages);
   }else{
    const vehicleIndex=colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
-   const deviceCols=headers.map((h,i)=>/device|provider|tracker|imei|sim|gps/i.test(h)?i:-1).filter(i=>i>=0);
-   const remarkCols=headers.map((h,i)=>/remark|note|comment/i.test(h)?i:-1).filter(i=>i>=0);
-   const vehicleCols=headers.map((h,i)=>i).filter(i=>!deviceCols.includes(i)&&!remarkCols.includes(i));
+   const deviceCols=headers.map((h,i)=>displayIndexes.includes(i)&&/device|provider|tracker|imei|sim|gps/i.test(h)?i:-1).filter(i=>i>=0);
+   const remarkCols=headers.map((h,i)=>displayIndexes.includes(i)&&/remark|note|comment/i.test(h)?i:-1).filter(i=>i>=0);
+   const vehicleCols=displayIndexes.filter(i=>!deviceCols.includes(i)&&!remarkCols.includes(i));
    const renderFields=(row,indexes,extra="")=>indexes.map(i=>{const val=String(row[i]??"").trim();if(!val)return"";return '<div class="vehicle-field '+extra+(remarkCols.includes(i)?" remark-field":"")+'"><small>'+escapeHtml(headers[i])+'</small><strong>'+escapeHtml(val)+'</strong></div>';}).join("");
    $("table").innerHTML='<div class="vehicle-grid">'+pageRows.map((row,i)=>{
     const vehicle=vehicleIndex>=0?String(row[vehicleIndex]??"").trim():"",title=vehicle||String(row[0]??"Record "+(i+1)),trip=getStatus(row,tripIndex),device=getStatus(row,deviceIndex);
