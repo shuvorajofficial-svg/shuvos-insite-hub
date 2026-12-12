@@ -144,18 +144,18 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 
 /* Clean spreadsheet-style records for the main attendance sheet */
 .data-table-wrap{width:100%;overflow:auto;border:1px solid #eee7fb;border-radius:12px;background:#fff}
-.data-table{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:10px}
-.data-table th{position:sticky;top:0;z-index:1;padding:12px 11px;text-align:left;white-space:nowrap;background:#f4efff;color:#65568d;font-size:9px;font-weight:800;border-bottom:1px solid #e9defa}
-.data-table td{padding:10px 11px;color:#4b4569;border-bottom:1px solid #f0ebf8;vertical-align:middle;max-width:260px;white-space:normal;overflow-wrap:anywhere}
+.data-table{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:13px}
+.data-table th{position:sticky;top:0;z-index:1;padding:14px 13px;text-align:left;white-space:nowrap;background:#f4efff;color:#65568d;font-size:12px;font-weight:800;border-bottom:1px solid #e9defa}
+.data-table td{padding:13px;color:#4b4569;border-bottom:1px solid #f0ebf8;vertical-align:middle;max-width:300px;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.55}
 .data-table tbody tr{cursor:pointer;transition:background .15s}
 .data-table tbody tr:hover{background:#faf7ff}
 .data-table tbody tr:last-child td{border-bottom:0}
 .data-table td:first-child{color:#8b70d5;font-weight:800}
-.data-table .status-pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;background:#f1edff;color:#7957c7;font-size:8px;font-weight:800;white-space:nowrap}
+.data-table .status-pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;background:#f1edff;color:#7957c7;font-size:10px;font-weight:800;white-space:nowrap}
 .data-table .status-pill.online{background:#e8f8f1;color:#16845d}
 .data-table .status-pill.offline{background:#fff0f2;color:#c44c68}
 .data-table .status-pill.trip{background:#eaf2ff;color:#4774c5}
-.table-hint{padding:9px 12px;color:#9589b2;font-size:9px;background:#fcfaff;border-top:1px solid #f0eafa}
+.table-hint{padding:11px 13px;color:#9589b2;font-size:11px;background:#fcfaff;border-top:1px solid #f0eafa}
 #app-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff 0,#f6efff 48%,#e8eaff 100%);transition:opacity .55s ease,visibility .55s ease}
 #app-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .loader-content{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;padding:25px}
@@ -244,7 +244,7 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
   const deviceIndex=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
   const filtered=rows.filter(row=>{const match=!q||row.some(c=>norm(c).includes(q));const hub=hubIndex>=0?String(row[hubIndex]??"").trim():"";return match&&(!hubFilter||norm(hub)===norm(hubFilter));});
   if(!headers.length){$("table").innerHTML='<div class="empty">No data found in this sheet.</div>';return;}
-  if(activeSheet===MAIN){
+  if(activeSheet===MAIN||/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(activeSheet)){
    if(!filtered.length){$("table").innerHTML='<div class="empty">No matching vehicle records. Adjust your search or reset the filters.</div>';}
    else{
     const head='<thead><tr><th>#</th>'+headers.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead>';
@@ -286,7 +286,7 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
  function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>loadSheet(b.dataset.sheet)));}
  async function loadSheet(name){
   activeSheet=name;$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
-  try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");if(name===MAIN)updateStats(values);else $("hub-cards").innerHTML='<div class="empty">Hub overview is available on Regular Present-Absent.</div>';}
+  try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");updateStats(values);}
   catch(e){$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("record-count").textContent="Could not load records";setConnection(false,"Connection issue");}
  }
  function updateStats(values){
