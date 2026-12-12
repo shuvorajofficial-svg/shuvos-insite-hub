@@ -338,6 +338,8 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
   if(stat){const label=stat.querySelector("small")?.textContent.trim()||"TOTAL VEHICLES";if(label==="DATE SHEETS"){openDataModal("Automatically Detected Date Sheets",sheetNames.length+" sheets found",sheetNames.map(n=>[n]),["Sheet Name"]);$("modal-list").querySelectorAll(".modal-record").forEach((el,i)=>el.addEventListener("click",()=>{closeDataModal();loadSheet(sheetNames[i]);}));return;}const rows=rowsForStat(label);openDataModal(label,rows.length+" matching records · "+activeSheet,rows,currentHeaders);return;}
   const hub=e.target.closest(".hub-card");
   if(hub){const idx=colIndex(currentHeaders,[/using\\s*hub/i,/hub/i,/warehouse/i]);const name=hub.dataset.hub;const rows=idx>=0?currentRows.filter(r=>norm(r[idx])===norm(name)):[];openDataModal(name,rows.length+" vehicles in this hub",rows,currentHeaders);return;}
+  const dataRow=e.target.closest(".data-table tbody tr");
+  if(dataRow){const row=currentRows[Number(dataRow.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);return;}
   const vehicle=e.target.closest(".vehicle-card");
   if(vehicle){const row=currentRows[Number(vehicle.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);}
  });
