@@ -389,15 +389,19 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 @media(max-width:420px){.hero h2 .hub-typing-title{font-size:clamp(18px,5vw,22px);letter-spacing:-.6px}}
 @media(prefers-reduced-motion:reduce){.hero h2 .hub-typing-title{width:auto;animation:none;border-right:0}.hero-bangla{animation:none!important}}
 
-/* Slower letter-by-letter title reveal; no trailing cursor */
+/* Continuous typewriter loop: type, pause, erase, and repeat */
 .hero h2 .hub-typing-title{
   width:0;
   max-width:100%;
   padding-right:0;
   border-right:0;
-  animation:hubTyping 4.2s steps(18,end) both;
+  animation:hubTypingLoop 6s steps(18,end) infinite;
 }
-@keyframes hubTyping{from{width:0}to{width:18ch}}
+@keyframes hubTypingLoop{
+  0%{width:0}
+  42%,58%{width:18ch}
+  100%{width:0}
+}
 @media(prefers-reduced-motion:reduce){.hero h2 .hub-typing-title{width:auto;animation:none}}
 </style>
 </head>
