@@ -380,7 +380,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  const $=id=>document.getElementById(id), norm=v=>String(v??"").trim().toLowerCase();
  const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function setConnection(ok,msg){$("connection").textContent=msg;$("connection").previousElementSibling.style.background=ok?"#22c78b":"#ee6685";}
- async function api(path){const res=await fetch(API+path,{headers:{"Accept":"application/json"}});if(!res.ok)throw Error("API request failed ("+res.status+")");const data=await res.json();if(data.status!=="success")throw Error(data.message||"Unable to load spreadsheet");return data;}
+ async function api(path){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const res=await fetch(API+path,{headers:{"Accept":"application/json"},signal:controller.signal});if(!res.ok)throw Error("API request failed ("+res.status+")");const data=await res.json();if(data.status!=="success")throw Error(data.message||"Unable to load spreadsheet");return data;}catch(e){if(e.name==="AbortError")throw Error("Google Sheets API request timed out after 15 seconds. Please check the API Worker.");throw e;}finally{clearTimeout(timer);}}
  function findHeaderIndex(values){return values.findIndex(row=>row.some(cell=>/vehicle\s*(no|number)|গাড়ি|গাড়ি/i.test(String(cell))));}
  function colIndex(headers,patterns){return headers.findIndex(h=>patterns.some(p=>p.test(String(h))));}
  function getStatus(row,index){return index<0?"":norm(row[index]);}
@@ -503,6 +503,8 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   if(vehicle){const row=currentRows[Number(vehicle.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);}
  });
 
+ window.addEventListener("error",e=>{hideAppLoader();const msg=e.message||"Unexpected website script error";$("table").innerHTML='<div class="empty error">Website error: '+escapeHtml(msg)+'</div>';$("record-count").textContent="Dashboard script error";});
+ window.addEventListener("unhandledrejection",e=>{hideAppLoader();const msg=e.reason?.message||String(e.reason||"Unexpected loading error");$("table").innerHTML='<div class="empty error">Loading error: '+escapeHtml(msg)+'</div>';$("record-count").textContent="Dashboard loading error";});
  refreshAll();setInterval(refreshAll,60000);
 })();
 </script>
