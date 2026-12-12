@@ -215,6 +215,17 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
  .modal-field strong{font-size:12px}
 }
 
+
+/* WhatsApp floating contact button */
+.whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:9999;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#2be477,#12b85a);color:#fff;text-decoration:none;box-shadow:0 9px 25px #12b85a55,0 0 0 5px #12b85a18;transition:transform .22s ease,box-shadow .22s ease;animation:waFloat 2.8s ease-in-out infinite}
+.whatsapp-float:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 15px 32px #12b85a70,0 0 0 8px #12b85a20}
+.whatsapp-float svg{width:30px;height:30px;fill:currentColor}
+.whatsapp-float .wa-label{position:absolute;right:69px;white-space:nowrap;padding:8px 12px;border-radius:9px;background:#172b42;color:#fff;font:700 11px 'DM Sans',sans-serif;box-shadow:0 5px 16px #172b4240;opacity:0;transform:translateX(5px);pointer-events:none;transition:.2s}
+.whatsapp-float:hover .wa-label{opacity:1;transform:translateX(0)}
+@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:600px){.whatsapp-float{right:16px;bottom:17px;width:54px;height:54px}.whatsapp-float .wa-label{display:none}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none;transition:none}}
+
 </style>
 
 <style id="wide-layout-readable-text">
@@ -597,4 +608,10 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  refreshAll();setInterval(refreshAll,60000);
 })();
 </script>
+
+<a class="whatsapp-float" href="https://wa.me/8801738446515" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="WhatsApp">
+  <span class="wa-label">Chat on WhatsApp</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.08 22.42L3.4 28.55l6.28-1.65A12.76 12.76 0 1 0 16.02 3.2Zm0 23.2c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.73.98 1-3.63-.26-.42a10.43 10.43 0 1 1 9.01 4.85Zm5.72-7.81c-.31-.16-1.85-.91-2.14-1.01-.29-.11-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.37.24-.68.08-.31-.16-1.32-.49-2.51-1.55-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.61-.52-.53-.71-.54l-.6-.01c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.85-.76 2.11-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.6-.37Z"/></svg>
+</a>
+
 </body></html>
