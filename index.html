@@ -510,6 +510,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   if(label==="WORKSHOP")return currentRows.filter(r=>isWorkshop(r[tI])||(wI>=0&&isWorkshop(r[wI])));
   if(label==="DEVICE ONLINE")return currentRows.filter(r=>getStatus(r,dI).includes("online")&&!getStatus(r,dI).includes("offline"));
   if(label==="DEVICE OFFLINE")return currentRows.filter(r=>getStatus(r,dI).includes("offline"));
+  const faultPattern=label==="MEMORY FAULT"?/memory\s*fault/i:label==="GPS TIME FAULT"?/gps\s*time\s*fault/i:label==="GNSS MODULE FAULT"?/gnss\s*module\s*fault/i:null;if(faultPattern){const fi=colIndex(currentHeaders,[faultPattern]);return fi>=0?currentRows.filter(r=>Number(String(r[fi]??"").replace(/,/g,"").trim())>0):[];}
   return currentRows;
  }
 
