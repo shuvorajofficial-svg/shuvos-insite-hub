@@ -303,6 +303,15 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 }
 </style>
 
+
+<style id="twenty-vehicle-pagination">
+.pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 4px 3px;color:#776b98;font-size:12px}
+.pagination-actions{display:flex;align-items:center;gap:10px}
+.pagination-actions>span{font-weight:700;color:#514477;white-space:nowrap}
+.pagination .btn{font-size:12px!important;padding:9px 14px!important}
+.pagination .btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:520px){.pagination{align-items:flex-start;flex-direction:column}.pagination-actions{width:100%;justify-content:space-between}}
+</style>
 </head>
 <body>
 
@@ -359,7 +368,8 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 <script>
 (() => {
  const API="https://shuvos-insite-hub-api.shuvorajofficial.workers.dev", MAIN="Regular Present-Absent";
- let sheetNames=[],activeSheet=MAIN,currentRows=[],currentHeaders=[],hubFilter="";
+ let sheetNames=[],activeSheet=MAIN,currentRows=[],currentHeaders=[],hubFilter="",currentPage=1;
+ const PAGE_SIZE=20;
  const $=id=>document.getElementById(id), norm=v=>String(v??"").trim().toLowerCase();
  const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function setConnection(ok,msg){$("connection").textContent=msg;$("connection").previousElementSibling.style.background=ok?"#22c78b":"#ee6685";}
@@ -370,53 +380,54 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  function renderTable(values){
   const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(c=>String(c??"").trim()!==""));
   currentHeaders=headers;currentRows=rows;
-  const q=norm($("search").value),hubIndex=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
-  const tripIndex=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
-  const deviceIndex=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
+  const q=norm($("search").value),hubIndex=colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
+  const tripIndex=colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]);
+  const deviceIndex=colIndex(headers,[/device\\s*status/i,/tracker\\s*status/i]);
   const filtered=rows.filter(row=>{const match=!q||row.some(c=>norm(c).includes(q));const hub=hubIndex>=0?String(row[hubIndex]??"").trim():"";return match&&(!hubFilter||norm(hub)===norm(hubFilter));});
+  const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+  currentPage=Math.min(Math.max(1,currentPage),totalPages);
+  const pageRows=filtered.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
   if(!headers.length){$("table").innerHTML='<div class="empty">No data found in this sheet.</div>';return;}
-  if(activeSheet===MAIN||/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(activeSheet)){
-   if(!filtered.length){$("table").innerHTML='<div class="empty">No matching vehicle records. Adjust your search or reset the filters.</div>';}
-   else{
-    const head='<thead><tr><th>#</th>'+headers.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead>';
-    const body=filtered.map(row=>{
-     const ri=rows.indexOf(row);
-     const cells=headers.map((h,i)=>{
-      const val=String(row[i]??"").trim();
-      if(!val)return '<td>—</td>';
-      const key=norm(h),v=norm(val);
-      let cls='';
-      if(/device status|tracker status/.test(key))cls=v.includes('offline')?'offline':v.includes('online')?'online':'';
-      if(/on trip|off trip|trip status/.test(key))cls='trip';
-      return '<td>'+(cls?'<span class="status-pill '+cls+'">'+escapeHtml(val)+'</span>':escapeHtml(val))+'</td>';
-     }).join('');
-     return '<tr data-row-index="'+ri+'"><td>'+(ri+1)+'</td>'+cells+'</tr>';
+  if(!filtered.length){
+   $("table").innerHTML='<div class="empty">No matching vehicle records. Adjust your search or reset the filters.</div>';
+  }else if(activeSheet===MAIN||/^\\d{1,2}[-/]\\d{1,2}[-/]\\d{4}$/.test(activeSheet)){
+   const head='<thead><tr>'+headers.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead>';
+   const body=pageRows.map(row=>{
+    const ri=rows.indexOf(row);
+    const cells=headers.map((h,i)=>{
+     const val=String(row[i]??"").trim();
+     if(!val)return '<td>—</td>';
+     const key=norm(h),v=norm(val);let cls='';
+     if(/device status|tracker status/.test(key))cls=v.includes('offline')?'offline':v.includes('online')?'online':'';
+     if(/on trip|off trip|trip status/.test(key))cls='trip';
+     return '<td>'+(cls?'<span class="status-pill '+cls+'">'+escapeHtml(val)+'</span>':escapeHtml(val))+'</td>';
     }).join('');
-    $("table").innerHTML='<div class="data-table-wrap"><table class="data-table">'+head+'<tbody>'+body+'</tbody></table></div><div class="table-hint">Select any row to view the complete vehicle record. Scroll horizontally to see all columns.</div>';
-   }
+    return '<tr data-row-index="'+ri+'">'+cells+'</tr>';
+   }).join('');
+   $("table").innerHTML='<div class="data-table-wrap"><table class="data-table">'+head+'<tbody>'+body+'</tbody></table></div><div class="table-hint">Select any row to view the complete vehicle record. Scroll horizontally to see all columns.</div>'+paginationHtml(filtered.length,totalPages);
   }else{
-  if(!filtered.length){$("table").innerHTML='<div class="empty">No matching records. Try clearing the filter.</div>';}
-  else{
-   const vehicleIndex=colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
+   const vehicleIndex=colIndex(headers,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
    const deviceCols=headers.map((h,i)=>/device|provider|tracker|imei|sim|gps/i.test(h)?i:-1).filter(i=>i>=0);
    const remarkCols=headers.map((h,i)=>/remark|note|comment/i.test(h)?i:-1).filter(i=>i>=0);
    const vehicleCols=headers.map((h,i)=>i).filter(i=>!deviceCols.includes(i)&&!remarkCols.includes(i));
    const renderFields=(row,indexes,extra="")=>indexes.map(i=>{const val=String(row[i]??"").trim();if(!val)return"";return '<div class="vehicle-field '+extra+(remarkCols.includes(i)?" remark-field":"")+'"><small>'+escapeHtml(headers[i])+'</small><strong>'+escapeHtml(val)+'</strong></div>';}).join("");
-   $("table").innerHTML='<div class="vehicle-grid">'+filtered.map((row,i)=>{
+   $("table").innerHTML='<div class="vehicle-grid">'+pageRows.map((row,i)=>{
     const vehicle=vehicleIndex>=0?String(row[vehicleIndex]??"").trim():"",title=vehicle||String(row[0]??"Record "+(i+1)),trip=getStatus(row,tripIndex),device=getStatus(row,deviceIndex);
     const tripLabel=trip?(trip.includes("on trip")?"ON TRIP":trip.includes("off trip")?"OFF TRIP":String(row[tripIndex])):"VEHICLE";
     const deviceLabel=device?(device.includes("offline")?"OFFLINE":device.includes("online")?"ONLINE":String(row[deviceIndex])):"DEVICE INFO";
     return '<article class="vehicle-card" data-row-index="'+rows.indexOf(row)+'" style="animation-delay:'+Math.min(i%10,9)*22+'ms"><div class="vehicle-card-head"><strong>'+escapeHtml(title)+'</strong><span>'+escapeHtml(tripLabel)+'</span></div><div class="card-section-title">▣ VEHICLE INFORMATION</div><div class="vehicle-fields">'+renderFields(row,vehicleCols)+'</div>'+(deviceCols.length?'<div class="card-section-title device">◉ DEVICE INFORMATION <span style="margin-left:auto;color:'+(device.includes("offline")?"#e45e91":"#19a887")+'">'+escapeHtml(deviceLabel)+'</span></div><div class="vehicle-fields">'+renderFields(row,deviceCols,"device-field")+'</div>':"")+(remarkCols.length?'<div class="card-section-title">✎ REMARKS / NOTES</div><div class="vehicle-fields">'+renderFields(row,remarkCols)+'</div>':"")+'<div class="vehicle-card-foot">Record '+(rows.indexOf(row)+1)+' · '+escapeHtml(activeSheet)+'</div></article>';
-   }).join("")+'</div>';
-  }
-
+   }).join("")+'</div>'+paginationHtml(filtered.length,totalPages);
   }
   $("record-count").textContent=filtered.length+" vehicle records"+(hubFilter?" · "+hubFilter:"")+(q?" · search applied":"");
   $("table-subtitle").textContent=activeSheet+" · "+rows.length+" records"+(hubFilter?" · Hub: "+hubFilter:"");
  }
+ function paginationHtml(total,totalPages){
+  const first=total?((currentPage-1)*PAGE_SIZE+1):0,last=Math.min(currentPage*PAGE_SIZE,total);
+  return '<div class="pagination"><span>Showing '+first+'–'+last+' of '+total+' vehicles</span><div class="pagination-actions"><button class="btn page-prev" '+(currentPage<=1?'disabled':'')+'>Previous</button><span>Page '+currentPage+' of '+totalPages+'</span><button class="btn page-next" '+(currentPage>=totalPages?'disabled':'')+'>Next</button></div></div>';
+ }
  function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>loadSheet(b.dataset.sheet)));}
  async function loadSheet(name){
-  activeSheet=name;const isDateSheet=/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(name);$("hub-section").style.display=isDateSheet?"none":"";$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
+  activeSheet=name;currentPage=1;const isDateSheet=/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(name);$("hub-section").style.display=isDateSheet?"none":"";$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
   try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");updateStats(values);}
   catch(e){$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("record-count").textContent="Could not load records";setConnection(false,"Connection issue");}
  }
@@ -454,13 +465,18 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  function hideAppLoader(){const loader=$("app-loader");if(loader)loader.classList.add("hidden");}
  async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Unable to load the sheet list. Please refresh and try again.</span>';}finally{hideAppLoader();}}
  $("refresh").addEventListener("click",refreshAll);
- $("search").addEventListener("input",()=>renderTable([currentHeaders,...currentRows]));
- $("clear").addEventListener("click",()=>{$("search").value="";hubFilter="";renderTable([currentHeaders,...currentRows]);updateHubSelection();});
- $("hub-clear").addEventListener("click",()=>{$("search").value="";hubFilter="";renderTable([currentHeaders,...currentRows]);updateHubSelection();});
+ $("search").addEventListener("input",()=>{currentPage=1;renderTable([currentHeaders,...currentRows]);});
+ $("clear").addEventListener("click",()=>{$("search").value="";hubFilter="";currentPage=1;renderTable([currentHeaders,...currentRows]);updateHubSelection();});
+ $("hub-clear").addEventListener("click",()=>{$("search").value="";hubFilter="";currentPage=1;renderTable([currentHeaders,...currentRows]);updateHubSelection();});
  $("nav-overview").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
  $("nav-main").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
  $("nav-daily").addEventListener("click",()=>{hubFilter="";const daily=sheetNames.find(s=>/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s));if(daily)loadSheet(daily);else $("table-subtitle").textContent="No date-specific sheets found.";});
 
+ $("table").addEventListener("click",e=>{
+  const prev=e.target.closest(".page-prev"),next=e.target.closest(".page-next");
+  if(prev&&!prev.disabled){currentPage=Math.max(1,currentPage-1);renderTable([currentHeaders,...currentRows]);}
+  if(next&&!next.disabled){currentPage++;renderTable([currentHeaders,...currentRows]);}
+ });
  $("modal-close").addEventListener("click",closeDataModal);
  $("data-modal").addEventListener("click",e=>{if(e.target===$("data-modal"))closeDataModal();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDataModal();});
