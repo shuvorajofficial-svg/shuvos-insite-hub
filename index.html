@@ -387,9 +387,9 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  function renderTable(values){
   const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(c=>String(c??"").trim()!==""));
   currentHeaders=headers;currentRows=rows;
-  const q=norm($("search").value),hubIndex=colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
-  const tripIndex=colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]);
-  const deviceIndex=colIndex(headers,[/device\\s*status/i,/tracker\\s*status/i]);
+  const q=norm($("search").value),hubIndex=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
+  const tripIndex=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]);
+  const deviceIndex=colIndex(headers,[/device\s*status/i,/tracker\s*status/i]);
   const filtered=rows.filter(row=>{const match=!q||row.some(c=>norm(c).includes(q));const hub=hubIndex>=0?String(row[hubIndex]??"").trim():"";return match&&(!hubFilter||norm(hub)===norm(hubFilter));});
   const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
   currentPage=Math.min(Math.max(1,currentPage),totalPages);
@@ -397,7 +397,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   if(!headers.length){$("table").innerHTML='<div class="empty">No data found in this sheet.</div>';return;}
   if(!filtered.length){
    $("table").innerHTML='<div class="empty">No matching vehicle records. Adjust your search or reset the filters.</div>';
-  }else if(activeSheet===MAIN||/^\\d{1,2}[-/]\\d{1,2}[-/]\\d{4}$/.test(activeSheet)){
+  }else if(activeSheet===MAIN||/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}$/.test(activeSheet)){
    const head='<thead><tr>'+headers.map(h=>'<th>'+escapeHtml(h)+'</th>').join('')+'</tr></thead>';
    const body=pageRows.map(row=>{
     const ri=rows.indexOf(row);
@@ -413,7 +413,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
    }).join('');
    $("table").innerHTML='<div class="data-table-wrap"><table class="data-table">'+head+'<tbody>'+body+'</tbody></table></div><div class="table-hint">Select any row to view the complete vehicle record. Scroll horizontally to see all columns.</div>'+paginationHtml(filtered.length,totalPages);
   }else{
-   const vehicleIndex=colIndex(headers,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
+   const vehicleIndex=colIndex(headers,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i]);
    const deviceCols=headers.map((h,i)=>/device|provider|tracker|imei|sim|gps/i.test(h)?i:-1).filter(i=>i>=0);
    const remarkCols=headers.map((h,i)=>/remark|note|comment/i.test(h)?i:-1).filter(i=>i>=0);
    const vehicleCols=headers.map((h,i)=>i).filter(i=>!deviceCols.includes(i)&&!remarkCols.includes(i));
@@ -434,7 +434,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  }
  function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>loadSheet(b.dataset.sheet)));}
  async function loadSheet(name){
-  activeSheet=name;currentPage=1;const isDateSheet=/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(name);$("hub-section").style.display=isDateSheet?"none":"";$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
+  activeSheet=name;currentPage=1;const isDateSheet=/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}$/.test(name);$("hub-section").style.display=isDateSheet?"none":"";$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
   try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");updateStats(values);}
   catch(e){$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("record-count").textContent="Could not load records";setConnection(false,"Connection issue");}
  }
@@ -482,7 +482,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  $("hub-clear").addEventListener("click",()=>{$("search").value="";hubFilter="";currentPage=1;renderTable([currentHeaders,...currentRows]);updateHubSelection();});
  $("nav-overview").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
  $("nav-main").addEventListener("click",()=>{hubFilter="";loadSheet(MAIN);});
- $("nav-daily").addEventListener("click",()=>{hubFilter="";const daily=sheetNames.find(s=>/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s));if(daily)loadSheet(daily);else $("table-subtitle").textContent="No date-specific sheets found.";});
+ $("nav-daily").addEventListener("click",()=>{hubFilter="";const daily=sheetNames.find(s=>/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}$/.test(s));if(daily)loadSheet(daily);else $("table-subtitle").textContent="No date-specific sheets found.";});
 
  $("table").addEventListener("click",e=>{
   const prev=e.target.closest(".page-prev"),next=e.target.closest(".page-next");
@@ -496,11 +496,11 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   const stat=e.target.closest(".stat");
   if(stat){const label=stat.querySelector("small")?.textContent.trim()||"TOTAL VEHICLES";if(label==="DATE SHEETS"){openDataModal("Automatically Detected Date Sheets",sheetNames.length+" sheets found",sheetNames.map(n=>[n]),["Sheet Name"]);$("modal-list").querySelectorAll(".modal-record").forEach((el,i)=>el.addEventListener("click",()=>{closeDataModal();loadSheet(sheetNames[i]);}));return;}const rows=rowsForStat(label);openDataModal(label,rows.length+" matching records · "+activeSheet,rows,currentHeaders);return;}
   const hub=e.target.closest(".hub-card");
-  if(hub){const idx=colIndex(currentHeaders,[/using\\s*hub/i,/hub/i,/warehouse/i]);const name=hub.dataset.hub;const rows=idx>=0?currentRows.filter(r=>norm(r[idx])===norm(name)):[];openDataModal(name,rows.length+" vehicles in this hub",rows,currentHeaders);return;}
+  if(hub){const idx=colIndex(currentHeaders,[/using\s*hub/i,/hub/i,/warehouse/i]);const name=hub.dataset.hub;const rows=idx>=0?currentRows.filter(r=>norm(r[idx])===norm(name)):[];openDataModal(name,rows.length+" vehicles in this hub",rows,currentHeaders);return;}
   const dataRow=e.target.closest(".data-table tbody tr");
-  if(dataRow){const row=currentRows[Number(dataRow.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);return;}
+  if(dataRow){const row=currentRows[Number(dataRow.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);return;}
   const vehicle=e.target.closest(".vehicle-card");
-  if(vehicle){const row=currentRows[Number(vehicle.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);}
+  if(vehicle){const row=currentRows[Number(vehicle.dataset.rowIndex)];if(row)openDataModal(String(row[colIndex(currentHeaders,[/vehicle\s*(no|number)/i,/vehicle/i,/গাড়ি|গাড়ি/i])]||row[0]||"Vehicle Details"),"Complete vehicle information · "+activeSheet,[row],currentHeaders);}
  });
 
  window.addEventListener("error",e=>{hideAppLoader();const msg=e.message||"Unexpected website script error";$("table").innerHTML='<div class="empty error">Website error: '+escapeHtml(msg)+'</div>';$("record-count").textContent="Dashboard script error";});
