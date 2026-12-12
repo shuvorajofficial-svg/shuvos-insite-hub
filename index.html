@@ -171,6 +171,48 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 @keyframes loaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
 @media(max-width:620px){.data-table{min-width:760px}.data-table th,.data-table td{padding:9px 8px}}
 
+
+/* Larger vehicle cards and clean, non-card detail popup */
+.vehicle-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px}
+.vehicle-card{padding:20px;border-radius:16px;min-height:220px}
+.vehicle-card-head{padding:3px 3px 14px 9px;margin-bottom:13px}
+.vehicle-card-head strong{font-size:18px}
+.vehicle-card-head span{font-size:11px;padding:7px 10px;border-radius:8px}
+.card-section-title{font-size:11px;margin:14px 0 9px;letter-spacing:.8px}
+.vehicle-fields{gap:9px}
+.vehicle-field{padding:10px 12px;border-radius:9px}
+.vehicle-field small{font-size:10px;margin-bottom:5px}
+.vehicle-field strong{font-size:13px;line-height:1.5}
+.vehicle-card-foot{font-size:10px;margin-top:13px;padding-top:10px}
+.modal{width:min(980px,100%)}
+.modal-head{padding:22px 25px}
+.modal-head h2{font-size:23px}
+.modal-head small{font-size:11px}
+.modal-head p{font-size:12px}
+.modal-tools{padding:14px 22px}
+.modal-tools input{font-size:13px;padding:12px 14px}
+.modal-body{padding:18px 24px}
+.modal-count{font-size:12px}
+.modal-list{display:block}
+.modal-record{border:0;border-bottom:1px solid #e9e3f4;border-radius:0;padding:15px 2px;background:transparent}
+.modal-record h4{font-size:16px;margin:0 0 10px;color:#7656c5}
+.modal-fields{display:grid;grid-template-columns:1fr;gap:0}
+.modal-field{display:grid;grid-template-columns:minmax(150px,30%) minmax(0,1fr);align-items:start;gap:14px;padding:10px 12px;border-radius:0;border-bottom:1px solid #eeeaf5;background:transparent}
+.modal-field:last-child{border-bottom:0}
+.modal-field small{font-size:12px;margin:0;color:#82769e}
+.modal-field strong{font-size:13px;line-height:1.5;color:#302650}
+@media(max-width:620px){
+ .vehicle-grid{grid-template-columns:1fr}
+ .vehicle-card{padding:16px}
+ .vehicle-card-head strong{font-size:16px}
+ .vehicle-field small{font-size:10px}
+ .vehicle-field strong{font-size:12px}
+ .modal-body{padding:12px}
+ .modal-field{grid-template-columns:112px minmax(0,1fr);gap:9px;padding:9px 6px}
+ .modal-field small{font-size:10px}
+ .modal-field strong{font-size:12px}
+}
+
 </style>
 </head>
 <body>
