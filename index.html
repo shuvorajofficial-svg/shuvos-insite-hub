@@ -258,6 +258,13 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 #replay-loader{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.office-walker,.office-walker *{animation:none!important}.office-walker{left:140px;opacity:1}}
 
+/* Simple loading animation only; dashboard styling remains unchanged */
+.loader-content{gap:15px}
+.loader-spinner{width:48px;height:48px;border:4px solid #e6dcf8;border-top-color:#7659d9;border-right-color:#25bf91;border-radius:50%;animation:simpleLoaderSpin .9s linear infinite}
+@keyframes simpleLoaderSpin{to{transform:rotate(360deg)}}
+.loader-title{letter-spacing:.5px}
+.loader-subtitle{font-size:11px;color:#8b80a8}
+@media(prefers-reduced-motion:reduce){.loader-spinner{animation:none}}
 </style>
 
 <style id="wide-layout-readable-text">
@@ -441,31 +448,10 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 
 <div id="app-loader" aria-label="Loading Shuvo’s Inside Hub">
  <div class="loader-content">
-  <div class="office-scene" aria-hidden="true">
-   <div class="office-ground"></div>
-   <div class="office-skyline"><span class="office-sign">OFFICE</span><span class="office-door"></span></div>
-   <div class="office-walker">
-    <svg viewBox="0 0 66 112" role="img" aria-hidden="true">
-     <circle cx="34" cy="16" r="10" fill="#d99b72"/>
-     <path d="M24 14 Q25 2 37 5 Q45 8 43 16 Q37 11 29 12Z" fill="#30264e"/>
-     <path d="M26 29 Q34 25 42 30 L47 57 L22 57Z" fill="#7659d9" stroke="#5e49bd" stroke-width="1.5"/>
-     <path d="M29 31 L34 39 L39 31" fill="none" stroke="#fff" stroke-width="2"/>
-     <path class="arm-a" d="M25 34 L15 54 L19 64" fill="none" stroke="#d99b72" stroke-width="6" stroke-linecap="round"/>
-     <path class="arm-b" d="M43 34 L51 49 L49 57" fill="none" stroke="#d99b72" stroke-width="6" stroke-linecap="round"/>
-     <g class="briefcase"><rect x="45" y="54" width="15" height="12" rx="2" fill="#b87935"/><path d="M49 54 V51 H56 V54" fill="none" stroke="#80501f" stroke-width="2"/><path d="M52 58 V62" stroke="#f7d18a" stroke-width="1.5"/></g>
-     <path d="M25 55 L43 55 L41 81 L31 81Z" fill="#273b62"/>
-     <path class="leg-a" d="M31 78 L27 98 L20 105" fill="none" stroke="#273b62" stroke-width="8" stroke-linecap="round"/>
-     <path class="leg-b" d="M39 78 L43 96 L51 103" fill="none" stroke="#273b62" stroke-width="8" stroke-linecap="round"/>
-     <path d="M13 106 Q20 102 25 106 L24 110 H11Z" fill="#29234f"/>
-     <path d="M46 104 Q52 100 57 105 L59 109 H46Z" fill="#29234f"/>
-    </svg>
-   </div>
-  </div>
+  <div class="loader-spinner" aria-hidden="true"></div>
   <div class="loader-title">SHUVO’S INSIDE HUB</div>
-  <div class="loader-subtitle">Office commute in progress… Preparing live vehicle records</div>
-  <div class="loader-status-row"><span class="loader-status present">✓ PRESENT</span><span class="loader-status absent">✕ ABSENT</span></div>
+  <div class="loader-subtitle">Preparing live vehicle records…</div>
   <div class="loader-track"><span></span></div>
-  <div class="loader-controls"><button class="loader-control skip" id="skip-loader" type="button">Skip Animation →</button></div>
  </div>
 </div>
 <div class="app">
@@ -654,8 +640,8 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  let loaderStartedAt=Date.now(),loaderReady=false,loaderTimer=null;
  function dismissAppLoader(){const loader=$("app-loader");if(!loader)return;clearTimeout(loaderTimer);loader.classList.add("hidden");}
  function hideAppLoader(){const loader=$("app-loader");if(!loader)return;loaderReady=true;const remaining=Math.max(0,6000-(Date.now()-loaderStartedAt));clearTimeout(loaderTimer);if(remaining)loaderTimer=setTimeout(dismissAppLoader,remaining);else dismissAppLoader();}
- function replayAppLoader(){const loader=$("app-loader"),scene=document.querySelector(".office-scene");if(!loader)return;clearTimeout(loaderTimer);loaderStartedAt=Date.now();loaderReady=true;if(scene){const fresh=scene.cloneNode(true);scene.replaceWith(fresh);}loader.classList.remove("hidden");loaderTimer=setTimeout(dismissAppLoader,6000);}
- $("skip-loader").addEventListener("click",dismissAppLoader);
+ function replayAppLoader(){const loader=$("app-loader");if(!loader)return;clearTimeout(loaderTimer);loaderStartedAt=Date.now();loaderReady=true;loader.classList.remove("hidden");loaderTimer=setTimeout(dismissAppLoader,6000);}
+
  $("replay-loader").addEventListener("click",replayAppLoader);
  async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Unable to load the sheet list. Please refresh and try again.</span>';}finally{hideAppLoader();}}
  $("refresh").addEventListener("click",refreshAll);
