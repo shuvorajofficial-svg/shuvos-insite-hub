@@ -233,6 +233,20 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 @media(max-width:600px){.whatsapp-float{right:16px;bottom:17px;width:54px;height:54px}.whatsapp-float .wa-label{display:none}}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none;transition:none}}
 
+
+/* Students running to school — premium purple/blue loading scene */
+.school-scene{position:relative;width:min(330px,78vw);height:142px;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#f7f1ff 0%,#e9edff 55%,#e7f8ff 100%);border:1px solid #ffffff;box-shadow:0 12px 34px #7960c52b}
+.school-ground{position:absolute;left:0;right:0;bottom:15px;height:3px;border-radius:9px;background:linear-gradient(90deg,#bca8f2,#8bb9ed,#bca8f2)}
+.school-building{position:absolute;right:22px;bottom:18px;width:76px;height:82px;border-radius:8px 8px 3px 3px;background:linear-gradient(145deg,#9c7af0,#655ee1);box-shadow:0 7px 15px #6456bb40;z-index:2}
+.school-roof{position:absolute;left:-8px;top:-17px;width:92px;height:28px;background:linear-gradient(100deg,#6e63dc,#a276f0);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.school-sign{position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font:800 7px Manrope;letter-spacing:1px}
+.school-windows{position:absolute;top:28px;left:9px;right:9px;color:#e9e5ff;font-size:17px;letter-spacing:5px;text-align:center}
+.school-door{position:absolute;bottom:0;left:29px;width:19px;height:30px;border-radius:8px 8px 0 0;background:#d7c9ff;border:2px solid #eee8ff}
+.school-student{position:absolute;bottom:22px;left:-54px;z-index:3;display:block;font-size:29px;white-space:nowrap;filter:drop-shadow(0 4px 3px #4c478a22);animation:studentRun 3.1s cubic-bezier(.35,.05,.55,.95) infinite}
+.student-one{animation-delay:0s}.student-two{font-size:26px;bottom:20px;animation-delay:.72s}.student-three{font-size:25px;bottom:24px;animation-delay:1.42s}
+@keyframes studentRun{0%{transform:translateX(0) translateY(0) scale(.9);opacity:0}8%{opacity:1}22%{transform:translateX(68px) translateY(-8px) scale(1)}42%{transform:translateX(140px) translateY(0) scale(1)}62%{transform:translateX(205px) translateY(-7px) scale(.96);opacity:1}78%,100%{transform:translateX(260px) translateY(0) scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.school-student{animation:none;left:22px;opacity:1}.student-two{left:76px}.student-three{left:128px}}
+
 </style>
 
 <style id="wide-layout-readable-text">
@@ -414,11 +428,17 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 </head>
 <body>
 
-<div id="app-loader" aria-label="Loading Shuvos Insite Hub">
+<div id="app-loader" aria-label="Loading Shuvo’s Inside Hub">
  <div class="loader-content">
-  <div class="loader-mark"><span class="loader-check">✓</span></div>
-  <div class="loader-title">SHUVOS INSITE HUB</div>
-  <div class="loader-subtitle">Checking vehicle present / absent records…</div>
+  <div class="school-scene" aria-hidden="true">
+   <div class="school-ground"></div>
+   <div class="school-building"><span class="school-roof"></span><span class="school-sign">SCHOOL</span><span class="school-windows">▦ ▦</span><span class="school-door"></span></div>
+   <span class="school-student student-one">🏃🏻‍♂️🎒</span>
+   <span class="school-student student-two">🏃🏻‍♀️🎒</span>
+   <span class="school-student student-three">🏃🏽‍♂️🎒</span>
+  </div>
+  <div class="loader-title">SHUVO’S INSIDE HUB</div>
+  <div class="loader-subtitle">Students are on their way… Preparing live vehicle records</div>
   <div class="loader-status-row"><span class="loader-status present">✓ PRESENT</span><span class="loader-status absent">✕ ABSENT</span></div>
   <div class="loader-track"><span></span></div>
  </div>
