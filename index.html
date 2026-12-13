@@ -616,7 +616,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   }
  }
  function openDataModal(title,subtitle,rows,headers){
-  const modal=$("data-modal");window.__modalExportRows=rows;window.__modalExportHeaders=headers;$("modal-title").textContent=title;$("modal-subtitle").textContent=subtitle||"Live Google Sheets records";
+  const modal=$("data-modal");window.__modalExportRows=rows;window.__modalExportHeaders=headers;$("modal-title").textContent=title;$("modal-subtitle").textContent=subtitle||"Live Google Sheets records";$("copy-modal-data").textContent=(title==="MEMORY FAULT"||title==="GPS TIME FAULT"||title==="GNSS MODULE FAULT")?"Copy Data":"Copy List";
   const render=()=>{
    const q=norm($("modal-search").value),filtered=rows.filter(row=>!q||row.some(v=>norm(v).includes(q)));
    $("modal-count").textContent=filtered.length+" of "+rows.length+" records";
@@ -663,12 +663,13 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
  document.addEventListener("click",e=>{
   const stat=e.target.closest(".stat");
   if(stat){const label=stat.querySelector("small")?.textContent.trim()||"TOTAL VEHICLES";if(label==="DATE SHEETS"){openDataModal("Automatically Detected Date Sheets",sheetNames.length+" sheets found",sheetNames.map(n=>[n]),["Sheet Name"]);$("modal-list").querySelectorAll(".modal-record").forEach((el,i)=>el.addEventListener("click",()=>{closeDataModal();loadSheet(sheetNames[i]);}));return;}let rows=rowsForStat(label),modalHeaders=currentHeaders;
-  if(label==="DEVICE OFFLINE"||label==="MEMORY FAULT"||label==="GPS TIME FAULT"||label==="GNSS MODULE FAULT"){
+  if(label==="MEMORY FAULT"||label==="GPS TIME FAULT"||label==="GNSS MODULE FAULT"){
    const vehicleI=colIndex(currentHeaders,[/vehicle\\s*(no|number)/i,/vehicle\\s*#?/i,/vehicle\\s*id/i,/গাড়ি|গাড়ি/i]);
    const hubI=colIndex(currentHeaders,[/using\\s*hub/i,/hub\\s*name/i,/^hub$/i,/warehouse\\s*name/i,/warehouse/i]);
-   const deviceNameI=colIndex(currentHeaders,[/device\\s*name/i,/tracker\\s*name/i,/gps\\s*device/i,/^device$/i,/device\\s*(model|type|id)/i,/tracker(?!\\s*status)/i,/gps(?!\\s*status)/i,/imei/i]);
+   const deviceNameI=colIndex(currentHeaders,[/^device\\s*name$/i,/tracker\\s*name/i,/gps\\s*device/i,/^device$/i,/device\\s*(model|type|id)/i,/tracker(?!\\s*status)/i,/gps(?!\\s*status)/i,/imei/i]);
    const picks=[{i:vehicleI,label:"Vehicle Number"},{i:hubI,label:"Hub Name"},{i:deviceNameI,label:"Device Name"}].filter((p,i,a)=>p.i>=0&&a.findIndex(x=>x.i===p.i)===i);
-   if(picks.length){modalHeaders=picks.map(p=>p.label);rows=rows.map(r=>picks.map(p=>r[p.i]??""));}
+   modalHeaders=["Vehicle Number","Hub Name","Device Name"];
+   rows=rows.map(r=>picks.map(p=>r[p.i]??""));
   }
   openDataModal(label,rows.length+" matching records · "+activeSheet,rows,modalHeaders);return;}
   const hub=e.target.closest(".hub-card");
