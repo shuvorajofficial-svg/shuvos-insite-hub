@@ -234,18 +234,29 @@ main{width:min(100%,1120px);max-width:1120px;padding:24px clamp(15px,3vw,34px) 5
 @media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none;transition:none}}
 
 
-/* Students running to school — premium purple/blue loading scene */
-.school-scene{position:relative;width:min(330px,78vw);height:142px;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#f7f1ff 0%,#e9edff 55%,#e7f8ff 100%);border:1px solid #ffffff;box-shadow:0 12px 34px #7960c52b}
-.school-ground{position:absolute;left:0;right:0;bottom:15px;height:3px;border-radius:9px;background:linear-gradient(90deg,#bca8f2,#8bb9ed,#bca8f2)}
-.school-building{position:absolute;right:22px;bottom:18px;width:76px;height:82px;border-radius:8px 8px 3px 3px;background:linear-gradient(145deg,#9c7af0,#655ee1);box-shadow:0 7px 15px #6456bb40;z-index:2}
-.school-roof{position:absolute;left:-8px;top:-17px;width:92px;height:28px;background:linear-gradient(100deg,#6e63dc,#a276f0);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.school-sign{position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font:800 7px Manrope;letter-spacing:1px}
-.school-windows{position:absolute;top:28px;left:9px;right:9px;color:#e9e5ff;font-size:17px;letter-spacing:5px;text-align:center}
-.school-door{position:absolute;bottom:0;left:29px;width:19px;height:30px;border-radius:8px 8px 0 0;background:#d7c9ff;border:2px solid #eee8ff}
-.school-student{position:absolute;bottom:22px;left:-54px;z-index:3;display:block;font-size:29px;white-space:nowrap;filter:drop-shadow(0 4px 3px #4c478a22);animation:studentRun 3.1s cubic-bezier(.35,.05,.55,.95) infinite}
-.student-one{animation-delay:0s}.student-two{font-size:26px;bottom:20px;animation-delay:.72s}.student-three{font-size:25px;bottom:24px;animation-delay:1.42s}
-@keyframes studentRun{0%{transform:translateX(0) translateY(0) scale(.9);opacity:0}8%{opacity:1}22%{transform:translateX(68px) translateY(-8px) scale(1)}42%{transform:translateX(140px) translateY(0) scale(1)}62%{transform:translateX(205px) translateY(-7px) scale(.96);opacity:1}78%,100%{transform:translateX(260px) translateY(0) scale(.85);opacity:0}}
-@media(prefers-reduced-motion:reduce){.school-student{animation:none;left:22px;opacity:1}.student-two{left:76px}.student-three{left:128px}}
+/* Office commuter walking to work — premium purple/blue loading scene */
+.office-scene{position:relative;width:min(360px,82vw);height:158px;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#f7f1ff 0%,#e9edff 58%,#e7f8ff 100%);border:1px solid #fff;box-shadow:0 12px 34px #7960c52b}
+.office-skyline{position:absolute;right:15px;bottom:18px;width:108px;height:104px;border-radius:9px 9px 2px 2px;background:linear-gradient(155deg,#a78af0,#635fe0);box-shadow:0 7px 15px #6456bb30}
+.office-skyline:before{content:"";position:absolute;left:13px;right:13px;top:18px;height:55px;background:repeating-linear-gradient(90deg,#e9e4ff 0 9px,transparent 9px 20px),repeating-linear-gradient(0deg,transparent 0 13px,#e9e4ff 13px 19px);opacity:.9}
+.office-sign{position:absolute;top:7px;left:0;right:0;text-align:center;color:white;font:800 8px Manrope;letter-spacing:1.3px}
+.office-door{position:absolute;bottom:0;left:43px;width:23px;height:34px;border-radius:7px 7px 0 0;background:#d8ccff;border:2px solid #f3efff}
+.office-ground{position:absolute;left:0;right:0;bottom:15px;height:3px;border-radius:9px;background:linear-gradient(90deg,#bca8f2,#8bb9ed,#bca8f2)}
+.office-walker{position:absolute;z-index:3;left:-65px;bottom:16px;width:66px;height:112px;animation:walkToOffice 5.8s cubic-bezier(.35,.05,.55,.95) forwards}
+.office-walker svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 3px #4c478a22)}
+.office-walker .leg-a{transform-origin:31px 79px;animation:legWalk .42s ease-in-out infinite alternate}
+.office-walker .leg-b{transform-origin:36px 79px;animation:legWalk .42s ease-in-out infinite alternate-reverse}
+.office-walker .arm-a{transform-origin:26px 43px;animation:armWalk .42s ease-in-out infinite alternate}
+.office-walker .arm-b{transform-origin:43px 43px;animation:armWalk .42s ease-in-out infinite alternate-reverse}
+.office-walker .briefcase{transform-origin:49px 56px;animation:caseSwing .42s ease-in-out infinite alternate}
+@keyframes walkToOffice{0%{transform:translateX(0);opacity:0}6%{opacity:1}100%{transform:translateX(330px);opacity:1}}
+@keyframes legWalk{from{transform:rotate(-22deg)}to{transform:rotate(24deg)}}
+@keyframes armWalk{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+@keyframes caseSwing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.loader-controls{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:2px}
+.loader-control{border:1px solid #e4d9fa;border-radius:99px;padding:8px 15px;background:#fff;color:#7256c4;font:800 10px Manrope;box-shadow:0 4px 12px #8068bf18}
+.loader-control.skip{background:linear-gradient(100deg,#a66bff,#7558f5);border-color:transparent;color:#fff}
+#replay-loader{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.office-walker,.office-walker *{animation:none!important}.office-walker{left:140px;opacity:1}}
 
 </style>
 
@@ -430,17 +441,31 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 
 <div id="app-loader" aria-label="Loading Shuvo’s Inside Hub">
  <div class="loader-content">
-  <div class="school-scene" aria-hidden="true">
-   <div class="school-ground"></div>
-   <div class="school-building"><span class="school-roof"></span><span class="school-sign">SCHOOL</span><span class="school-windows">▦ ▦</span><span class="school-door"></span></div>
-   <span class="school-student student-one">🏃🏻‍♂️🎒</span>
-   <span class="school-student student-two">🏃🏻‍♀️🎒</span>
-   <span class="school-student student-three">🏃🏽‍♂️🎒</span>
+  <div class="office-scene" aria-hidden="true">
+   <div class="office-ground"></div>
+   <div class="office-skyline"><span class="office-sign">OFFICE</span><span class="office-door"></span></div>
+   <div class="office-walker">
+    <svg viewBox="0 0 66 112" role="img" aria-hidden="true">
+     <circle cx="34" cy="16" r="10" fill="#d99b72"/>
+     <path d="M24 14 Q25 2 37 5 Q45 8 43 16 Q37 11 29 12Z" fill="#30264e"/>
+     <path d="M26 29 Q34 25 42 30 L47 57 L22 57Z" fill="#7659d9" stroke="#5e49bd" stroke-width="1.5"/>
+     <path d="M29 31 L34 39 L39 31" fill="none" stroke="#fff" stroke-width="2"/>
+     <path class="arm-a" d="M25 34 L15 54 L19 64" fill="none" stroke="#d99b72" stroke-width="6" stroke-linecap="round"/>
+     <path class="arm-b" d="M43 34 L51 49 L49 57" fill="none" stroke="#d99b72" stroke-width="6" stroke-linecap="round"/>
+     <g class="briefcase"><rect x="45" y="54" width="15" height="12" rx="2" fill="#b87935"/><path d="M49 54 V51 H56 V54" fill="none" stroke="#80501f" stroke-width="2"/><path d="M52 58 V62" stroke="#f7d18a" stroke-width="1.5"/></g>
+     <path d="M25 55 L43 55 L41 81 L31 81Z" fill="#273b62"/>
+     <path class="leg-a" d="M31 78 L27 98 L20 105" fill="none" stroke="#273b62" stroke-width="8" stroke-linecap="round"/>
+     <path class="leg-b" d="M39 78 L43 96 L51 103" fill="none" stroke="#273b62" stroke-width="8" stroke-linecap="round"/>
+     <path d="M13 106 Q20 102 25 106 L24 110 H11Z" fill="#29234f"/>
+     <path d="M46 104 Q52 100 57 105 L59 109 H46Z" fill="#29234f"/>
+    </svg>
+   </div>
   </div>
   <div class="loader-title">SHUVO’S INSIDE HUB</div>
-  <div class="loader-subtitle">Students are on their way… Preparing live vehicle records</div>
+  <div class="loader-subtitle">Office commute in progress… Preparing live vehicle records</div>
   <div class="loader-status-row"><span class="loader-status present">✓ PRESENT</span><span class="loader-status absent">✕ ABSENT</span></div>
   <div class="loader-track"><span></span></div>
+  <div class="loader-controls"><button class="loader-control skip" id="skip-loader" type="button">Skip Animation →</button></div>
  </div>
 </div>
 <div class="app">
@@ -457,7 +482,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 <main>
  <header class="topbar">
   <div><div class="eyebrow">FLEET OVERVIEW</div><h1 id="page-title">Overview Dashboard</h1></div>
-  <div class="actions"><div class="connection"><i class="dot"></i><span id="connection">Connecting…</span></div><button class="btn primary" id="refresh">↻ &nbsp;Refresh Dashboard</button></div>
+  <div class="actions"><div class="connection"><i class="dot"></i><span id="connection">Connecting…</span></div><button class="btn" id="replay-loader" type="button">↻ &nbsp;Replay Intro</button><button class="btn primary" id="refresh">↻ &nbsp;Refresh Dashboard</button></div>
  </header>
  <section class="hero"><div class="hero-kicker">LIVE FLEET COMMAND</div><h2><span class="hub-typing-title">Shuvo’s Inside Hub</span><span class="gradient-word hero-subtitle">Regular Vehicle · Present / Absent</span></h2><div class="hero-bangla">সবার আগে সবখানে</div><p>Monitor vehicles, hubs and tracking devices — all in one place.</p><div class="hero-tag">✦ &nbsp; SHUVOS INSITE HUB</div></section>
  <section class="stats">
@@ -626,7 +651,12 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   return currentRows;
  }
 
- function hideAppLoader(){const loader=$("app-loader");if(loader)loader.classList.add("hidden");}
+ let loaderStartedAt=Date.now(),loaderReady=false,loaderTimer=null;
+ function dismissAppLoader(){const loader=$("app-loader");if(!loader)return;clearTimeout(loaderTimer);loader.classList.add("hidden");}
+ function hideAppLoader(){const loader=$("app-loader");if(!loader)return;loaderReady=true;const remaining=Math.max(0,6000-(Date.now()-loaderStartedAt));clearTimeout(loaderTimer);if(remaining)loaderTimer=setTimeout(dismissAppLoader,remaining);else dismissAppLoader();}
+ function replayAppLoader(){const loader=$("app-loader"),scene=document.querySelector(".office-scene");if(!loader)return;clearTimeout(loaderTimer);loaderStartedAt=Date.now();loaderReady=true;if(scene){const fresh=scene.cloneNode(true);scene.replaceWith(fresh);}loader.classList.remove("hidden");loaderTimer=setTimeout(dismissAppLoader,6000);}
+ $("skip-loader").addEventListener("click",dismissAppLoader);
+ $("replay-loader").addEventListener("click",replayAppLoader);
  async function refreshAll(){try{const d=await api("/sheets");sheetNames=(d.sheets||[]).map(s=>typeof s==="string"?s:s.title||s.name).filter(Boolean);$("sheet-count").textContent=d.totalSheets??sheetNames.length;if(!sheetNames.includes(MAIN))sheetNames.unshift(MAIN);renderSheetButtons();setConnection(true,"Google Sheets Connected");await loadSheet(sheetNames.includes(activeSheet)?activeSheet:MAIN);}catch(e){setConnection(false,"Connection issue");$("table").innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';$("sheets").innerHTML='<span class="empty">Unable to load the sheet list. Please refresh and try again.</span>';}finally{hideAppLoader();}}
  $("refresh").addEventListener("click",refreshAll);
  $("search").addEventListener("input",()=>{currentPage=1;renderTable([currentHeaders,...currentRows]);});
