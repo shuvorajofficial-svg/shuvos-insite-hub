@@ -443,6 +443,70 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 }
 @media(prefers-reduced-motion:reduce){.hero h2 .hub-typing-title{width:auto;animation:none}}
 </style>
+
+<style id="premium-date-sheet-buttons">
+.sheet-strip{
+  gap:10px!important;
+  padding:14px 17px!important;
+  align-items:center!important;
+  background:linear-gradient(110deg,#fbfcff,#f7f8fc)!important;
+  scrollbar-width:thin;
+  scrollbar-color:#c6ccd9 transparent;
+}
+.sheet-chip{
+  position:relative!important;
+  flex:0 0 auto!important;
+  min-height:38px!important;
+  padding:9px 15px!important;
+  border:1px solid #dfe4ef!important;
+  border-radius:10px!important;
+  background:linear-gradient(180deg,#fff,#f9faff)!important;
+  color:#586681!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  letter-spacing:.15px!important;
+  box-shadow:0 2px 6px rgba(35,52,83,.06)!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease,color .2s ease!important;
+}
+.sheet-chip:hover{
+  transform:translateY(-2px)!important;
+  border-color:#c98b96!important;
+  background:#fff!important;
+  color:#922d40!important;
+  box-shadow:0 7px 15px rgba(126,41,61,.12)!important;
+}
+.sheet-chip.active{
+  border:1px solid transparent!important;
+  background:linear-gradient(110deg,#b32639,#7e293d)!important;
+  color:#fff!important;
+  box-shadow:0 6px 14px rgba(126,41,61,.24)!important;
+}
+.sheet-chip.active:after{
+  content:"";
+  position:absolute;
+  left:14px;right:14px;bottom:4px;
+  height:2px;border-radius:5px;
+  background:rgba(255,255,255,.8);
+}
+@media(max-width:900px){
+  .sheet-strip{background:linear-gradient(110deg,#fbf8ff,#f7f4ff)!important}
+  .sheet-chip{
+    border-radius:12px!important;
+    border-color:#e6ddf5!important;
+    background:linear-gradient(180deg,#fff,#faf8ff)!important;
+    color:#665b83!important;
+  }
+  .sheet-chip.active{
+    background:linear-gradient(110deg,#a56cff,#7659f4)!important;
+    box-shadow:0 6px 14px rgba(118,89,244,.25)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .sheet-chip{transition:none!important}
+  .sheet-chip:hover{transform:none!important}
+}
+</style>
+
 </head>
 <body>
 
