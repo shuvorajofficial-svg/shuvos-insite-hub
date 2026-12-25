@@ -649,7 +649,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   const first=total?((currentPage-1)*PAGE_SIZE+1):0,last=Math.min(currentPage*PAGE_SIZE,total);
   return '<div class="pagination"><span>Showing '+first+'–'+last+' of '+total+' vehicles</span><div class="pagination-actions"><button class="btn page-prev" '+(currentPage<=1?'disabled':'')+'>Previous</button><span>Page '+currentPage+' of '+totalPages+'</span><button class="btn page-next" '+(currentPage>=totalPages?'disabled':'')+'>Next</button></div></div>';
  }
- function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.sheet;if(/^\d{1,2}[-\\/]\d{1,2}[-\\/]\d{4}$/.test(name))openDateSheetModal(name);openDateSheetModal(name);}));}
+ function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>{activeSheet=b.dataset.sheet;renderSheetButtons();openDateSheetModal(activeSheet);}));}
  async function openDateSheetModal(name){
   const backdrop=$("date-sheet-modal"),body=$("date-sheet-modal-body");
   $("date-sheet-modal-title").textContent=name;
