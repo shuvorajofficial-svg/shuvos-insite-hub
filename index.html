@@ -505,6 +505,13 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   .sheet-chip{transition:none!important}
   .sheet-chip:hover{transform:none!important}
 }
+/* Date-sheet popup: preserve the dashboard and show the selected day's full table in a focused overlay */
+.date-sheet-modal{width:min(1500px,96vw);max-height:90vh}
+.date-sheet-modal .modal-body{padding:14px 18px 20px}
+.date-sheet-table-wrap{width:100%;max-height:calc(90vh - 125px);overflow:auto;border:1px solid #eee8fa;border-radius:11px;background:#fff}
+.date-sheet-table-wrap .data-table{min-width:760px;width:100%}
+.date-sheet-backdrop{z-index:70}
+@media(max-width:620px){.date-sheet-modal{width:100%;max-height:94vh}.date-sheet-modal .modal-body{padding:10px}.date-sheet-table-wrap{max-height:calc(94vh - 115px)}}
 </style>
 
 </head>
@@ -555,6 +562,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   <div class="footer"><span id="record-count">Waiting for fleet records</span><span>Live sync · 60 sec</span></div>
  </section>
 
+<div class="modal-backdrop date-sheet-backdrop" id="date-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="date-sheet-modal-title"><section class="modal date-sheet-modal"><header class="modal-head"><div><small>SHUVOS INSITE HUB · DAILY VEHICLE REPORT</small><h2 id="date-sheet-modal-title">Date Sheet</h2><p id="date-sheet-modal-subtitle">Vehicle records</p></div><button class="modal-close" id="date-sheet-modal-close" aria-label="Close">×</button></header><div class="modal-body" id="date-sheet-modal-body"><div class="empty">Loading records…</div></div></section></div>
 <div class="modal-backdrop" id="data-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
  <section class="modal">
   <header class="modal-head"><div><small>SHUVOS INSITE HUB · DETAILS</small><h2 id="modal-title">Data Details</h2><p id="modal-subtitle">Live Google Sheets records</p></div><button class="modal-close" id="modal-close" aria-label="Close">×</button></header>
@@ -639,7 +647,25 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   const first=total?((currentPage-1)*PAGE_SIZE+1):0,last=Math.min(currentPage*PAGE_SIZE,total);
   return '<div class="pagination"><span>Showing '+first+'–'+last+' of '+total+' vehicles</span><div class="pagination-actions"><button class="btn page-prev" '+(currentPage<=1?'disabled':'')+'>Previous</button><span>Page '+currentPage+' of '+totalPages+'</span><button class="btn page-next" '+(currentPage>=totalPages?'disabled':'')+'>Next</button></div></div>';
  }
- function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>loadSheet(b.dataset.sheet)));}
+ function renderSheetButtons(){$("sheets").innerHTML=sheetNames.map(n=>'<button class="sheet-chip '+(n===activeSheet?"active":"")+'" data-sheet="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join("");$("sheets").querySelectorAll("[data-sheet]").forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.sheet;if(/^\\d{1,2}[-\\/]\\d{1,2}[-\\/]\\d{4}$/.test(name))openDateSheetModal(name);else loadSheet(name);}));}
+ async function openDateSheetModal(name){
+  const backdrop=$("date-sheet-modal"),body=$("date-sheet-modal-body");
+  $("date-sheet-modal-title").textContent=name;
+  $("date-sheet-modal-subtitle").textContent="Loading vehicle records…";
+  body.innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';
+  backdrop.classList.add("open");document.body.style.overflow="hidden";
+  try{
+   const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];
+   const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(v=>String(v??"").trim()!==""));
+   if(!headers.length){body.innerHTML='<div class="empty">No vehicle records found for this date.</div>';return;}
+   const displayIndexes=headers.map((h,i)=>/^column\\s*11$/i.test(h.trim())||/^(device|online|offline|memory\\s*fault|gps\\s*time\\s*fault|gnss\\s*module\\s*fault|sub\\s*total|total)$/i.test(h.trim())?-1:i).filter(i=>i>=0);
+   const head='<thead><tr><th>SL</th>'+displayIndexes.map(i=>'<th>'+escapeHtml(headers[i])+'</th>').join("")+'</tr></thead>';
+   const tableRows=rows.map((row,index)=>'<tr><td>'+(index+1)+'</td>'+displayIndexes.map(i=>{const value=String(row[i]??"").trim();if(!value)return '<td>—</td>';const key=norm(headers[i]),v=norm(value);let cls="";if(/device status|tracker status/.test(key))cls=v.includes("offline")?"offline":v.includes("online")?"online":"";if(/on trip|off trip|trip status/.test(key))cls="trip";return '<td>'+(cls?'<span class="status-pill '+cls+'">'+escapeHtml(value)+'</span>':escapeHtml(value))+'</td>';}).join("")+'</tr>').join("");
+   $("date-sheet-modal-subtitle").textContent=rows.length+" vehicle records · "+headers.length+" columns";
+   body.innerHTML=rows.length?'<div class="date-sheet-table-wrap"><table class="data-table">'+head+'<tbody>'+tableRows+'</tbody></table></div>':'<div class="empty">No vehicle records found for this date.</div>';
+  }catch(e){$("date-sheet-modal-subtitle").textContent="Unable to load records";body.innerHTML='<div class="empty error">'+escapeHtml(e.message)+'</div>';}
+ }
+ function closeDateSheetModal(){$("date-sheet-modal").classList.remove("open");if(!$("data-modal").classList.contains("open"))document.body.style.overflow="";}
  async function loadSheet(name){
   activeSheet=name;currentPage=1;const isDateSheet=/^\d{1,2}[-\/]\d{1,2}[-\/]\d{4}$/.test(name);$("hub-section").style.display=isDateSheet?"none":"";$("table").innerHTML='<div class="empty">Loading '+escapeHtml(name)+'…</div>';$("table-title").textContent=name;$("page-title").textContent=name===MAIN?"Overview Dashboard":"Daily Date Sheet";renderSheetButtons();
   try{const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];renderTable(values);setConnection(true,"Google Sheets Connected");updateStats(values);}
@@ -722,8 +748,10 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   if(next&&!next.disabled){currentPage++;renderTable([currentHeaders,...currentRows]);}
  });
  $("modal-close").addEventListener("click",closeDataModal);
+ $("date-sheet-modal-close").addEventListener("click",closeDateSheetModal);
+ $("date-sheet-modal").addEventListener("click",e=>{if(e.target===$("date-sheet-modal"))closeDateSheetModal();});
  $("data-modal").addEventListener("click",e=>{if(e.target===$("data-modal"))closeDataModal();});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDataModal();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDataModal();closeDateSheetModal();}});
  document.addEventListener("click",e=>{
   const stat=e.target.closest(".stat");
   if(stat){const label=stat.querySelector("small")?.textContent.trim()||"TOTAL VEHICLES";if(label==="DATE SHEETS"){openDataModal("Automatically Detected Date Sheets",sheetNames.length+" sheets found",sheetNames.map(n=>[n]),["Sheet Name"]);$("modal-list").querySelectorAll(".modal-record").forEach((el,i)=>el.addEventListener("click",()=>{closeDataModal();loadSheet(sheetNames[i]);}));return;}let rows=rowsForStat(label),modalHeaders=currentHeaders;
