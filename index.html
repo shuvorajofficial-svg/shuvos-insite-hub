@@ -754,7 +754,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 
  let loaderStartedAt=Date.now(),loaderReady=false,loaderTimer=null;
  function dismissAppLoader(){const loader=$("app-loader");if(!loader)return;clearTimeout(loaderTimer);loader.classList.add("hidden");}
- function hideAppLoader(){const loader=$("app-loader");if(!loader)return;loaderReady=true;const remaining=Math.max(0,6000-(Date.now()-loaderStartedAt));clearTimeout(loaderTimer);if(remaining)loaderTimer=setTimeout(dismissAppLoader,remaining);else dismissAppLoader();}
+ function hideAppLoader(){loaderReady=true;dismissAppLoader();}
  function replayAppLoader(){const loader=$("app-loader");if(!loader)return;clearTimeout(loaderTimer);loaderStartedAt=Date.now();loaderReady=true;loader.classList.remove("hidden");loaderTimer=setTimeout(dismissAppLoader,6000);}
 
  $("replay-loader").addEventListener("click",replayAppLoader);
@@ -799,7 +799,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 
  window.addEventListener("error",e=>{hideAppLoader();const msg=e.message||"Unexpected website script error";$("table").innerHTML='<div class="empty error">Website error: '+escapeHtml(msg)+'</div>';$("record-count").textContent="Dashboard script error";});
  window.addEventListener("unhandledrejection",e=>{hideAppLoader();const msg=e.reason?.message||String(e.reason||"Unexpected loading error");$("table").innerHTML='<div class="empty error">Loading error: '+escapeHtml(msg)+'</div>';$("record-count").textContent="Dashboard loading error";});
- refreshAll();setInterval(refreshAll,60000);
+ refreshAll(); // Refresh on page load or when the user presses Refresh; avoid repeated full-sheet downloads.
 })();
 </script>
 
