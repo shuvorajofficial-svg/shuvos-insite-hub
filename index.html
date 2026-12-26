@@ -671,6 +671,8 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
   backdrop.classList.add("open");document.body.style.overflow="hidden";
   try{
    const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];
+   // Sync the selected date sheet into the dashboard cards and their detail records.
+   hubFilter="";$("search").value="";renderTable(values);updateStats(values);
    const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(v=>String(v??"").trim()!==""));
    if(!headers.length){body.innerHTML='<div class="empty">No vehicle records found for this date.</div>';return;}
    const tripI=colIndex(headers,[/on\s*trip\s*\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),deviceI=deviceStatusIndex(headers,rows),workshopI=workshopStatusIndex(headers,tripI,deviceI),hubI=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
