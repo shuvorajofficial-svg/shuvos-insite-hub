@@ -578,8 +578,18 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
 }
 @media(prefers-reduced-motion:reduce){.footer-signature{animation:none;opacity:1;transform:none}}
 </style>
-</head>
+<style id="floating-kite-background">
+#floating-kite-art{position:fixed;z-index:0;pointer-events:none;left:clamp(12px,5vw,76px);bottom:-440px;width:clamp(150px,23vw,300px);aspect-ratio:420/400;opacity:0;filter:drop-shadow(0 12px 24px rgba(0,90,55,.08));animation:kiteRiseAcrossPage 19s linear infinite}
+#floating-kite-art img{display:block;width:100%;height:100%;object-fit:contain}
+@keyframes kiteRiseAcrossPage{0%{transform:translate3d(0,0,0) rotate(-5deg);opacity:0}8%{opacity:.20}78%{opacity:.20}100%{transform:translate3d(8vw,-145vh,0) rotate(7deg);opacity:0}}
+.app{position:relative;z-index:1}
+#app-loader{z-index:100}
+.modal-backdrop{z-index:110}
+@media(max-width:700px){#floating-kite-art{left:auto;right:5px;width:clamp(115px,36vw,175px);bottom:-280px;animation-duration:17s}}
+@media(prefers-reduced-motion:reduce){#floating-kite-art{animation:none;display:none}}
+</style></head>
 <body>
+<div id="floating-kite-art" aria-hidden="true"><img alt="" src="/assets/hero-kite.svg"></div>
 
 <div id="app-loader" aria-label="Loading Shuvo’s Inside Hub">
  <div class="loader-content">
