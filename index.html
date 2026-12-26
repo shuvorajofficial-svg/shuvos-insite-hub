@@ -673,8 +673,8 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
    const data=await api("/sheet?name="+encodeURIComponent(name)),values=Array.isArray(data.values)?data.values:[];
    const hi=findHeaderIndex(values),usable=hi>=0?values.slice(hi):values,headers=(usable[0]||[]).map((v,i)=>String(v||"Column "+(i+1))),rows=usable.slice(1).filter(r=>r.some(v=>String(v??"").trim()!==""));
    if(!headers.length){body.innerHTML='<div class="empty">No vehicle records found for this date.</div>';return;}
-   const tripI=colIndex(headers,[/on\\s*trip\\s*\\/\\s*off\\s*trip/i,/trip\\s*status/i,/on trip/i]),deviceI=deviceStatusIndex(headers,rows),workshopI=workshopStatusIndex(headers,tripI,deviceI),hubI=colIndex(headers,[/using\\s*hub/i,/hub/i,/warehouse/i]);
-   const faultCols=[{label:"MEMORY FAULT",i:colIndex(headers,[/memory\\s*fault/i])},{label:"GPS TIME FAULT",i:colIndex(headers,[/gps\\s*time\\s*fault/i])},{label:"GNSS MODULE FAULT",i:colIndex(headers,[/gnss\\s*module\\s*fault/i])}];
+   const tripI=colIndex(headers,[/on\s*trip\s*\\/\s*off\s*trip/i,/trip\s*status/i,/on trip/i]),deviceI=deviceStatusIndex(headers,rows),workshopI=workshopStatusIndex(headers,tripI,deviceI),hubI=colIndex(headers,[/using\s*hub/i,/hub/i,/warehouse/i]);
+   const faultCols=[{label:"MEMORY FAULT",i:colIndex(headers,[/memory\s*fault/i])},{label:"GPS TIME FAULT",i:colIndex(headers,[/gps\s*time\s*fault/i])},{label:"GNSS MODULE FAULT",i:colIndex(headers,[/gnss\s*module\s*fault/i])}];
    const yes=v=>["yes","true","1"].includes(norm(v)),no=v=>["no","false","0"].includes(norm(v));
    let on=0,off=0,online=0,offline=0,workshop=0;
    rows.forEach(r=>{const t=getStatus(r,tripI),d=getStatus(r,deviceI);if(yes(t))on++;else if(no(t))off++;if(isWorkshopStatus(r[tripI])||(workshopI>=0&&isWorkshopStatus(r[workshopI])))workshop++;if(d.includes("offline"))offline++;else if(d.includes("online"))online++;});
@@ -683,7 +683,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
    const summary='<section class="date-summary-grid">'+stats.map((x,i)=>'<article class="date-summary-card"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></article>').join("")+'</section>';
    let hubSummary="";
    if(hubI>=0){const groups=new Map();rows.forEach(r=>{const hub=String(r[hubI]??"").trim()||"Hub Not Specified";if(!groups.has(hub))groups.set(hub,{total:0,on:0,off:0});const g=groups.get(hub);g.total++;const t=getStatus(r,tripI);if(yes(t))g.on++;else if(no(t))g.off++;});const sorted=[...groups.entries()].sort((a,b)=>b[1].total-a[1].total);hubSummary=sorted.length?'<h3 class="date-summary-heading">HUB-WISE VEHICLE SUMMARY</h3><section class="date-hub-grid">'+sorted.map(([hub,g])=>'<article class="date-hub-card"><strong>'+escapeHtml(hub)+'</strong><b>'+g.total+' <small>Vehicles</small></b><span>On Trip: '+g.on+' · Off Trip: '+g.off+'</span></article>').join("")+'</section>':"";}
-   const displayIndexes=headers.map((h,i)=>/^column\\s*11$/i.test(h.trim())||/^(device|online|offline|memory\\s*fault|gps\\s*time\\s*fault|gnss\\s*module\\s*fault|sub\\s*total|total)$/i.test(h.trim())?-1:i).filter(i=>i>=0);
+   const displayIndexes=headers.map((h,i)=>/^column\s*11$/i.test(h.trim())||/^(device|online|offline|memory\s*fault|gps\s*time\s*fault|gnss\s*module\s*fault|sub\s*total|total)$/i.test(h.trim())?-1:i).filter(i=>i>=0);
    const head='<thead><tr><th>SL</th>'+displayIndexes.map(i=>'<th>'+escapeHtml(headers[i])+'</th>').join("")+'</tr></thead>';
    const tableRows=rows.map((row,index)=>'<tr><td>'+(index+1)+'</td>'+displayIndexes.map(i=>{const value=String(row[i]??"").trim();if(!value)return '<td>—</td>';const key=norm(headers[i]),v=norm(value);let cls="";if(/device status|tracker status|gps status/.test(key))cls=v.includes("offline")?"offline":v.includes("online")?"online":"";if(/on trip|off trip|trip status/.test(key))cls="trip";return '<td>'+(cls?'<span class="status-pill '+cls+'">'+escapeHtml(value)+'</span>':escapeHtml(value))+'</td>';}).join("")+'</tr>').join("");
    $("date-sheet-modal-subtitle").textContent=rows.length+" vehicle records · "+headers.length+" columns";
@@ -726,7 +726,7 @@ main{width:100%!important;max-width:1760px!important;padding:30px clamp(24px,3.2
    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(tsv).then(()=>{$("modal-count").textContent=rows.length+" records copied.";}).catch(()=>{$("modal-count").textContent="Copy failed. Use Download Excel CSV.";});}
    else {$("modal-count").textContent="Clipboard is unavailable. Use Download Excel CSV.";}
   }else{
-   const blob=new Blob(["\\uFEFF",content],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+   const blob=new Blob(["\uFEFF",content],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
    a.href=url;a.download="Shuvos-Insite-Hub-"+(activeSheet||"records").replace(/[^a-z0-9_-]+/gi,"-")+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   }
  }
